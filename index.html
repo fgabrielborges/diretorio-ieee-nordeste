@@ -3,34 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diretório de Contatos - IEEE</title>
+  <title>Diretório de Contatos - IEEE Seção Nordeste Brasil</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .ieee-blue { background-color: #00629B; }
     .ieee-blue-text { color: #00629B; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans">
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
 
   <!-- Cabeçalho -->
   <header class="ieee-blue text-white shadow-md">
-    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight">Diretório de Contatos - IEEE Seção Nordeste Brasil</h1>
-        <p class="text-blue-100 text-sm">Ramos Estudantis, Capítulos Técnicos e Grupos de Afinidade (WIE, YP, Life Members)</p>
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-4 text-center md:text-left">
+        <img src="logo-ieee-ne.png" alt="Logo IEEE Seção Nordeste Brasil" onerror="this.style.display='none'" class="h-14 w-auto object-contain bg-white/10 p-1.5 rounded-lg">
+        <div>
+          <h1 class="text-2xl font-bold tracking-tight">Diretório de Contatos - IEEE Seção Nordeste Brasil</h1>
+          <p class="text-blue-100 text-sm">Diretoria da Seção, Ramos Estudantis, Capítulos Técnicos e Grupos de Afinidade</p>
+        </div>
       </div>
-      <button onclick="copyFilteredEmails()" class="bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition flex items-center gap-2 cursor-pointer">
+      <button onclick="copyFilteredEmails()" class="bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
         📋 Copiar E-mails Filtrados
       </button>
     </div>
   </header>
 
   <!-- Conteúdo Principal -->
-  <main class="max-w-7xl mx-auto px-4 py-6">
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
     
     <!-- Abas -->
     <div class="flex flex-wrap border-b border-slate-200 mb-6 gap-2">
-      <button id="tab-ramos" onclick="switchTab('ramos')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer">
+      <button id="tab-diretoria" onclick="switchTab('diretoria')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer">
+        Diretoria da Seção
+      </button>
+      <button id="tab-ramos" onclick="switchTab('ramos')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">
         Ramos Estudantis
       </button>
       <button id="tab-capitulos" onclick="switchTab('capitulos')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">
@@ -43,11 +49,11 @@
 
     <!-- Barra de Pesquisa e Filtros -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-      <div class="md:col-span-2">
+      <div id="searchContainer" class="md:col-span-3">
         <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Buscar</label>
-        <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="Nome, universidade, capítulo, e-mail..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+        <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="Buscar por nome, cargo, e-mail..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
       </div>
-      <div id="ramoFilterContainer">
+      <div id="ramoFilterContainer" class="hidden">
         <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Ramo</label>
         <select id="ramoFilter" onchange="renderTable()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
           <option value="">Todos os Ramos</option>
@@ -78,15 +84,24 @@
     <p id="resultCount" class="mt-3 text-xs text-slate-500 text-right"></p>
   </main>
 
+  <!-- Rodapé -->
+  <footer class="bg-white border-t border-slate-200 mt-12 py-5">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+      <p>IEEE Seção Nordeste Brasil — Diretório Oficial de Lideranças</p>
+      <p>Desenvolvido por <span class="font-semibold text-[#00629B]">Gabriel Borges</span></p>
+    </div>
+  </footer>
+
   <script>
     // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT (TERMINADA EM /exec)
     const API_URL = "https://script.google.com/macros/s/AKfycbxRFln1-V7rJBXWTKBmJMrGzZgmS7UMtrImZENc7cy02BrmYDrINUdyvzUAinzMJ9I/exec";
 
-    let db = { ramos: [], capitulos: [], profissionais: [] };
-    let currentTab = 'ramos';
+    let db = { diretoria: [], ramos: [], capitulos: [], profissionais: [] };
+    let currentTab = 'diretoria';
     let currentFilteredData = [];
 
     const cargosPorAba = {
+      diretoria: ["Presidente", "Vice-presidente", "Secretário", "Tesoureiro", "Co-Tesoureiro", "SSAC", "SSR"],
       ramos: ["Presidente", "Vice-presidente", "Secretário", "Tesoureiro", "Webmaster", "Counselor"],
       capitulos: ["Presidente", "Vice-presidente", "Secretário", "Tesoureiro", "Webmaster", "Tutor"],
       profissionais: ["Presidente", "Vice-presidente", "Secretário", "Tesoureiro"]
@@ -128,7 +143,7 @@
 
     function switchTab(tab) {
       currentTab = tab;
-      ['ramos', 'capitulos', 'profissionais'].forEach(t => {
+      ['diretoria', 'ramos', 'capitulos', 'profissionais'].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
           btn.className = "px-5 py-2.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer";
@@ -138,14 +153,19 @@
       });
 
       const ramoContainer = document.getElementById('ramoFilterContainer');
+      const searchContainer = document.getElementById('searchContainer');
       const searchInput = document.getElementById('searchInput');
 
-      if (tab === 'profissionais') {
+      if (tab === 'diretoria' || tab === 'profissionais') {
         ramoContainer.classList.add('hidden');
+        searchContainer.className = "md:col-span-3";
         document.getElementById('ramoFilter').value = "";
-        searchInput.placeholder = "Buscar por WIE, YP, Life Members, Capítulo, Nome...";
+        searchInput.placeholder = tab === 'diretoria' 
+          ? "Buscar por nome, cargo (SSAC, SSR, Presidente...), e-mail..." 
+          : "Buscar por WIE, YP, Life Members, Capítulo, Nome...";
       } else {
         ramoContainer.classList.remove('hidden');
+        searchContainer.className = "md:col-span-2";
         searchInput.placeholder = "Nome, universidade, capítulo, e-mail...";
       }
 
@@ -156,38 +176,23 @@
     function formatCapituloBadge(nome) {
       if (!nome || nome === '-') return '-';
       const upper = nome.trim().toUpperCase();
-      let colorClass = "bg-slate-200 text-slate-800 border-slate-300"; // Padrão
+      let colorClass = "bg-slate-200 text-slate-800 border-slate-300";
 
-      // Vermelho: RAS, IMS
       if (upper.includes("RAS") || upper.includes("IMS")) {
         colorClass = "bg-red-100 text-red-800 border-red-200";
-      }
-      // Amarelo: CS (e variações como CS/CIS)
-      else if (upper === "CS" || upper.startsWith("CS/") || upper.includes("COMPUTER")) {
+      } else if (upper === "CS" || upper.startsWith("CS/") || upper.includes("COMPUTER")) {
         colorClass = "bg-amber-100 text-amber-900 border-amber-300";
-      }
-      // Verde forte: PELS/IAS, PELS, IAS
-      else if (upper.includes("PELS") || upper.includes("IAS")) {
+      } else if (upper.includes("PELS") || upper.includes("IAS")) {
         colorClass = "bg-green-700 text-white border-green-800";
-      }
-      // Verde: PES
-      else if (upper.includes("PES")) {
+      } else if (upper.includes("PES")) {
         colorClass = "bg-emerald-100 text-emerald-800 border-emerald-200";
-      }
-      // Roxo/Lilás: WIE, EMBS
-      else if (upper.includes("WIE") || upper.includes("EMBS")) {
+      } else if (upper.includes("WIE") || upper.includes("EMBS")) {
         colorClass = "bg-purple-100 text-purple-800 border-purple-200";
-      }
-      // Azul Marinho: IES
-      else if (upper.includes("IES")) {
+      } else if (upper.includes("IES")) {
         colorClass = "bg-blue-950 text-white border-blue-950";
-      }
-      // Laranja: Photonics, SIGHT
-      else if (upper.includes("PHOTONICS") || upper.includes("SIGHT")) {
+      } else if (upper.includes("PHOTONICS") || upper.includes("SIGHT")) {
         colorClass = "bg-orange-100 text-orange-800 border-orange-200";
-      }
-      // Azul: MTTS, COMSOC, EDS
-      else if (upper.includes("MTTS") || upper.includes("COMSOC") || upper.includes("EDS")) {
+      } else if (upper.includes("MTTS") || upper.includes("COMSOC") || upper.includes("EDS")) {
         colorClass = "bg-sky-100 text-sky-800 border-sky-200";
       }
 
@@ -196,11 +201,14 @@
 
     function formatCargo(cargo) {
       if (!cargo) return '-';
-      const isPresidente = cargo.trim().toLowerCase() === 'presidente';
-      if (isPresidente) {
+      const lower = cargo.trim().toLowerCase();
+      if (lower === 'presidente') {
         return `<span class="inline-flex items-center gap-1 bg-[#00629B] text-white text-xs font-bold px-2.5 py-1 rounded-md shadow-xs">★ ${cargo}</span>`;
       }
-      if (cargo.trim().toLowerCase() === 'counselor' || cargo.trim().toLowerCase() === 'tutor') {
+      if (lower === 'ssac' || lower === 'ssr') {
+        return `<span class="inline-block bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold px-2.5 py-0.5 rounded-md">${cargo}</span>`;
+      }
+      if (lower === 'counselor' || lower === 'tutor') {
         return `<span class="inline-block bg-amber-100 text-amber-800 text-xs font-semibold px-2.5 py-0.5 rounded-md">${cargo}</span>`;
       }
       return `<span class="text-slate-600 font-medium">${cargo}</span>`;
@@ -232,7 +240,20 @@
         return matchesRamo && matchesCargo && matchesSearch;
       });
 
-      if (currentTab === 'ramos') {
+      if (currentTab === 'diretoria') {
+        thead.innerHTML = `<tr>
+          <th class="py-3 px-4">Cargo</th>
+          <th class="py-3 px-4">Nome</th>
+          <th class="py-3 px-4">E-mail</th>
+        </tr>`;
+        tbody.innerHTML = currentFilteredData.map(d => `
+          <tr class="${getRowHighlight(d.Cargo)} transition-colors">
+            <td class="py-3 px-4 whitespace-nowrap">${formatCargo(d.Cargo)}</td>
+            <td class="py-3 px-4 font-medium ${d.Cargo?.toLowerCase() === 'presidente' ? 'font-bold text-slate-900' : ''}">${d.Nome || '-'}</td>
+            <td class="py-3 px-4"><a href="mailto:${d.Email}" class="text-blue-600 hover:underline">${d.Email || '-'}</a></td>
+          </tr>`).join('');
+      }
+      else if (currentTab === 'ramos') {
         thead.innerHTML = `<tr>
           <th class="py-3 px-4">Ramo</th>
           <th class="py-3 px-4">GEOCODE</th>
@@ -240,7 +261,6 @@
           <th class="py-3 px-4">Cargo</th>
           <th class="py-3 px-4">Nome</th>
           <th class="py-3 px-4">E-mail Pessoal</th>
-          <th class="py-3 px-4">Telefone</th>
         </tr>`;
         tbody.innerHTML = currentFilteredData.map(r => `
           <tr class="${getRowHighlight(r.Cargo)} transition-colors">
@@ -250,7 +270,6 @@
             <td class="py-3 px-4 whitespace-nowrap">${formatCargo(r.Cargo)}</td>
             <td class="py-3 px-4 font-medium ${r.Cargo?.toLowerCase() === 'presidente' ? 'font-bold text-slate-900' : ''}">${r.Nome || '-'}</td>
             <td class="py-3 px-4"><a href="mailto:${r.Email}" class="text-blue-600 hover:underline">${r.Email || '-'}</a></td>
-            <td class="py-3 px-4 whitespace-nowrap">${formatWhatsApp(r.Telefone)}</td>
           </tr>`).join('');
       } 
       else if (currentTab === 'capitulos') {
@@ -261,7 +280,6 @@
           <th class="py-3 px-4">Cargo</th>
           <th class="py-3 px-4">Nome</th>
           <th class="py-3 px-4">E-mail Pessoal</th>
-          <th class="py-3 px-4">Telefone</th>
         </tr>`;
         tbody.innerHTML = currentFilteredData.map(c => `
           <tr class="${getRowHighlight(c.Cargo)} transition-colors">
@@ -271,7 +289,6 @@
             <td class="py-3 px-4 whitespace-nowrap">${formatCargo(c.Cargo)}</td>
             <td class="py-3 px-4 font-medium ${c.Cargo?.toLowerCase() === 'presidente' ? 'font-bold text-slate-900' : ''}">${c.Nome || '-'}</td>
             <td class="py-3 px-4"><a href="mailto:${c.Email}" class="text-blue-600 hover:underline">${c.Email || '-'}</a></td>
-            <td class="py-3 px-4 whitespace-nowrap">${formatWhatsApp(c.Telefone)}</td>
           </tr>`).join('');
       } 
       else if (currentTab === 'profissionais') {
@@ -280,7 +297,6 @@
           <th class="py-3 px-4">Cargo</th>
           <th class="py-3 px-4">Nome</th>
           <th class="py-3 px-4">E-mail</th>
-          <th class="py-3 px-4">Telefone</th>
         </tr>`;
         tbody.innerHTML = currentFilteredData.map(p => `
           <tr class="${getRowHighlight(p.Cargo)} transition-colors">
@@ -288,20 +304,10 @@
             <td class="py-3 px-4 whitespace-nowrap">${formatCargo(p.Cargo)}</td>
             <td class="py-3 px-4 font-medium ${p.Cargo?.toLowerCase() === 'presidente' ? 'font-bold text-slate-900' : ''}">${p.Nome || '-'}</td>
             <td class="py-3 px-4"><a href="mailto:${p.Email}" class="text-blue-600 hover:underline">${p.Email || '-'}</a></td>
-            <td class="py-3 px-4 whitespace-nowrap">${formatWhatsApp(p.Telefone)}</td>
           </tr>`).join('');
       }
 
       document.getElementById('resultCount').innerText = `Exibindo ${currentFilteredData.length} registros`;
-    }
-
-    function formatWhatsApp(phone) {
-      if (!phone || phone === '-') return '-';
-      const clean = phone.replace(/\D/g, '');
-      if (clean.length >= 10) {
-        return `<a href="https://wa.me/55${clean}" target="_blank" class="text-emerald-600 hover:underline font-medium" title="Abrir no WhatsApp">📱 ${phone}</a>`;
-      }
-      return phone;
     }
 
     function copyFilteredEmails() {
