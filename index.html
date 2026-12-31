@@ -19,81 +19,199 @@
         <img src="logo-ieee-ne.png" alt="Logo IEEE Seção Nordeste Brasil" onerror="this.style.display='none'" class="h-14 w-auto object-contain bg-white/10 p-1.5 rounded-lg">
         <div>
           <h1 class="text-2xl font-bold tracking-tight">Diretório de Contatos - IEEE Seção Nordeste Brasil</h1>
-          <p class="text-blue-100 text-sm">Diretoria da Seção, Ramos Estudantis, Capítulos Técnicos, Grupos de Afinidade e Tutoriais</p>
+          <p class="text-blue-100 text-sm">Portal do Comitê de Atividades Estudantis (SAC), Lideranças e Tutoriais</p>
         </div>
       </div>
-      <button id="copyEmailsBtn" onclick="copyFilteredEmails()" class="bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
+      <button id="copyEmailsBtn" onclick="copyFilteredEmails()" class="hidden bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
         📋 Copiar E-mails Filtrados
       </button>
     </div>
   </header>
 
-  <!-- Conteúdo Principal -->
-  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
-    
-    <!-- Abas -->
-    <div class="flex flex-wrap border-b border-slate-200 mb-6 gap-2">
-      <button id="tab-diretoria" onclick="switchTab('diretoria')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer">
-        Diretoria da Seção
+  <!-- Menu Principal -->
+  <nav class="bg-white border-b border-slate-200 shadow-xs sticky top-0 z-10">
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap gap-2">
+      <button id="nav-home" onclick="switchSection('home')" class="px-5 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition">
+        🏠 Início
       </button>
-      <button id="tab-ramos" onclick="switchTab('ramos')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">
-        Ramos Estudantis
+      <button id="nav-contatos" onclick="switchSection('contatos')" class="px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        👥 Contatos
       </button>
-      <button id="tab-capitulos" onclick="switchTab('capitulos')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">
-        Capítulos & Grupos de Afinidade Estudantis
-      </button>
-      <button id="tab-profissionais" onclick="switchTab('profissionais')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">
-        Capítulos & Grupos de Afinidade Profissionais (WIE, YP, Life Members)
-      </button>
-      <button id="tab-documentos" onclick="switchTab('documentos')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">
+      <button id="nav-documentos" onclick="switchSection('documentos')" class="px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
         📚 Documentos & Tutoriais
       </button>
     </div>
+  </nav>
 
-    <!-- Barra de Pesquisa e Filtros -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-      <div id="searchContainer" class="md:col-span-3">
-        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Buscar</label>
-        <input type="text" id="searchInput" onkeyup="renderContent()" placeholder="Buscar por nome, cargo, e-mail..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
-      </div>
-      <div id="ramoFilterContainer" class="hidden">
-        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Ramo</label>
-        <select id="ramoFilter" onchange="renderContent()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
-          <option value="">Todos os Ramos</option>
-        </select>
-      </div>
-      <div id="cargoFilterContainer">
-        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Cargo</label>
-        <select id="cargoFilter" onchange="renderContent()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
-          <option value="">Todos os Cargos</option>
-        </select>
-      </div>
-      <div id="categoriaFilterContainer" class="hidden">
-        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Categoria</label>
-        <select id="categoriaFilter" onchange="renderContent()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
-          <option value="">Todas as Categorias</option>
-        </select>
-      </div>
-    </div>
+  <!-- Conteúdo Principal -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
 
-    <!-- Loading -->
+    <!-- Loading Global -->
     <div id="loading" class="text-center py-12">
       <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-[#00629B] border-t-transparent"></div>
       <p class="mt-2 text-slate-500 text-sm">Carregando dados da planilha...</p>
     </div>
 
-    <!-- Tabela de Resultados (Abas de Contatos) -->
-    <div id="tableContainer" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
-      <table class="w-full text-left border-collapse">
-        <thead id="tableHead" class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200"></thead>
-        <tbody id="tableBody" class="divide-y divide-slate-100 text-sm"></tbody>
-      </table>
-    </div>
+    <!-- ==================== SEÇÃO: HOME ==================== -->
+    <section id="section-home" class="hidden space-y-8">
+      
+      <!-- Banner de Apresentação do SAC -->
+      <div class="bg-gradient-to-r from-[#00629B] to-[#004f7d] text-white rounded-2xl p-8 md:p-10 shadow-md">
+        <span class="inline-block bg-white/20 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+          Comitê de Atividades Estudantis (SAC)
+        </span>
+        <h2 class="text-2xl md:text-3xl font-bold mb-3">Bem-vindo ao Portal da IEEE Seção Nordeste Brasil</h2>
+        <p class="text-blue-100 max-w-3xl text-sm md:text-base leading-relaxed mb-6">
+          O <strong>Student Activities Committee (SAC)</strong> é responsável por apoiar, conectar e fortalecer os Ramos Estudantis, Capítulos Técnicos e Grupos de Afinidade em todo o Nordeste. Aqui você encontra os contatos oficiais das lideranças em exercício e manuais práticos para a gestão da sua unidade.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <button onclick="switchSection('contatos')" class="bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-5 py-2.5 rounded-lg text-sm shadow transition cursor-pointer">
+            Acessar Diretório de Contatos →
+          </button>
+          <button onclick="switchSection('documentos')" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition cursor-pointer">
+            Ver Tutoriais em PDF
+          </button>
+        </div>
+      </div>
 
-    <!-- Grade de Cards (Aba de Documentos) -->
-    <div id="docsContainer" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    
-    <p id="resultCount" class="mt-3 text-xs text-slate-500 text-right"></p>
+      <!-- Cards de Indicadores Automáticos -->
+      <div>
+        <h3 class="text-sm font-bold uppercase text-slate-500 tracking-wider mb-3">Panorama da Seção Nordeste</h3>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase mb-1">Ramos Estudantis</p>
+            <p id="stat-ramos" class="text-3xl font-extrabold text-[#00629B]">0</p>
+            <p class="text-xs text-slate-400 mt-1">unidades ativas</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase mb-1">Capítulos Estudantis</p>
+            <p id="stat-capitulos" class="text-3xl font-extrabold text-[#00629B]">0</p>
+            <p class="text-xs text-slate-400 mt-1">capítulos & afinidade</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase mb-1">Unidades Profissionais</p>
+            <p id="stat-profissionais" class="text-3xl font-extrabold text-[#00629B]">0</p>
+            <p class="text-xs text-slate-400 mt-1">WIE, YP, Life Members</p>
+          </div>
+          <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold text-slate-500 uppercase mb-1">Tutoriais & Docs</p>
+            <p id="stat-documentos" class="text-3xl font-extrabold text-[#00629B]">0</p>
+            <p class="text-xs text-slate-400 mt-1">materiais disponíveis</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quem Somos / Como o SAC apoia -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🎓</div>
+          <h4 class="font-bold text-slate-800 mb-1">Suporte aos Ramos</h4>
+          <p class="text-sm text-slate-600">Orientação sobre abertura de ramos, atualização de diretorias no vTools Officer e boas práticas de gestão.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🤝</div>
+          <h4 class="font-bold text-slate-800 mb-1">Integração Regional</h4>
+          <p class="text-sm text-slate-600">Conexão entre estudantes, conselheiros (Counselors), tutores e profissionais da Seção Nordeste Brasil.</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-2xl mb-2">🚀</div>
+          <h4 class="font-bold text-slate-800 mb-1">Capacitação & Ferramentas</h4>
+          <p class="text-sm text-slate-600">Tutoriais rápidos sobre membresia, vTools Events, vTools Voting, OU Analytics e solicitação de recursos.</p>
+        </div>
+      </div>
+
+      <!-- Galeria de Fotos (suba foto-1.jpg, foto-2.jpg e foto-3.jpg no GitHub) -->
+      <div>
+        <h3 class="text-sm font-bold uppercase text-slate-500 tracking-wider mb-3">Galeria da Seção & Atividades</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <figure class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+            <img src="foto-1.jpg" alt="Atividades IEEE Seção Nordeste" onerror="this.parentElement.style.display='none'" class="w-full h-56 object-cover">
+            <figcaption class="p-3 text-xs text-slate-600 font-medium">Encontros e Eventos da Seção Nordeste Brasil</figcaption>
+          </figure>
+          <figure class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+            <img src="foto-2.jpg" alt="Lideranças Estudantis IEEE" onerror="this.parentElement.style.display='none'" class="w-full h-56 object-cover">
+            <figcaption class="p-3 text-xs text-slate-600 font-medium">Capacitação de Lideranças e Ramos Estudantis</figcaption>
+          </figure>
+          <figure class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+            <img src="foto-3.jpg" alt="Comunidade IEEE Nordeste" onerror="this.parentElement.style.display='none'" class="w-full h-56 object-cover">
+            <figcaption class="p-3 text-xs text-slate-600 font-medium">Comunidade e Integração Regional</figcaption>
+          </figure>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== SEÇÃO: CONTATOS (4 SUB-ABAS) ==================== -->
+    <section id="section-contatos" class="hidden">
+      
+      <!-- Sub-botões de Contatos -->
+      <div class="flex flex-wrap gap-2 mb-5">
+        <button id="sub-diretoria" onclick="switchContactTab('diretoria')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition">
+          Diretoria da Seção
+        </button>
+        <button id="sub-ramos" onclick="switchContactTab('ramos')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
+          Ramos Estudantis
+        </button>
+        <button id="sub-capitulos" onclick="switchContactTab('capitulos')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
+          Capítulos & Grupos de Afinidade Estudantis
+        </button>
+        <button id="sub-profissionais" onclick="switchContactTab('profissionais')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
+          Profissionais (WIE, YP, Life Members)
+        </button>
+      </div>
+
+      <!-- Barra de Pesquisa e Filtros (Contatos) -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <div id="searchContainer" class="md:col-span-3">
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Buscar</label>
+          <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="Buscar por nome, cargo, e-mail..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+        </div>
+        <div id="ramoFilterContainer" class="hidden">
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Ramo</label>
+          <select id="ramoFilter" onchange="renderTable()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+            <option value="">Todos os Ramos</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Cargo</label>
+          <select id="cargoFilter" onchange="renderTable()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+            <option value="">Todos os Cargos</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tabela de Resultados -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead id="tableHead" class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200"></thead>
+          <tbody id="tableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+      <p id="resultCount" class="mt-3 text-xs text-slate-500 text-right"></p>
+    </section>
+
+    <!-- ==================== SEÇÃO: DOCUMENTOS ==================== -->
+    <section id="section-documentos" class="hidden">
+      
+      <!-- Barra de Pesquisa e Filtro de Categoria -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <div class="md:col-span-3">
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Buscar Tutorial</label>
+          <input type="text" id="docSearchInput" onkeyup="renderDocs()" placeholder="Buscar tutorial (ex: vTools, Membresia, OU Analytics, brindes...)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Categoria</label>
+          <select id="categoriaFilter" onchange="renderDocs()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+            <option value="">Todas as Categorias</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grade de Cards -->
+      <div id="docsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <p id="docResultCount" class="mt-3 text-xs text-slate-500 text-right"></p>
+    </section>
+
   </main>
 
   <!-- Rodapé -->
@@ -109,7 +227,8 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxRFln1-V7rJBXWTKBmJMrGzZgmS7UMtrImZENc7cy02BrmYDrINUdyvzUAinzMJ9I/exec";
 
     let db = { diretoria: [], ramos: [], capitulos: [], profissionais: [], documentos: [] };
-    let currentTab = 'diretoria';
+    let currentSection = 'home';
+    let currentContactTab = 'diretoria';
     let currentFilteredData = [];
 
     const cargosPorAba = {
@@ -123,14 +242,88 @@
       try {
         const res = await fetch(API_URL);
         db = await res.json();
+        updateStats();
         populateRamoFilter();
         populateCargoFilter();
         populateCategoriaFilter();
         document.getElementById('loading').classList.add('hidden');
-        renderContent();
+        switchSection('home');
       } catch (err) {
         document.getElementById('loading').innerHTML = `<p class="text-red-600 font-semibold">Erro ao carregar dados. Verifique a URL da API e as permissões da planilha.</p>`;
       }
+    }
+
+    function updateStats() {
+      const ramosUnicos = new Set((db.ramos || []).map(r => (r.Ramo || '').trim()).filter(Boolean));
+      const capitulosUnicos = new Set((db.capitulos || []).map(c => `${c.Ramo || ''}-${c.Capitulo || ''}`.trim()).filter(k => k !== '-'));
+      const profUnicos = new Set((db.profissionais || []).map(p => (p.Unidade || p.Capitulo || '').trim()).filter(Boolean));
+      const totalDocs = (db.documentos || []).length;
+
+      document.getElementById('stat-ramos').innerText = ramosUnicos.size;
+      document.getElementById('stat-capitulos').innerText = capitulosUnicos.size;
+      document.getElementById('stat-profissionais').innerText = profUnicos.size;
+      document.getElementById('stat-documentos').innerText = totalDocs;
+    }
+
+    function switchSection(section) {
+      currentSection = section;
+
+      ['home', 'contatos', 'documentos'].forEach(s => {
+        const secEl = document.getElementById(`section-${s}`);
+        const navBtn = document.getElementById(`nav-${s}`);
+        if (s === section) {
+          secEl.classList.remove('hidden');
+          navBtn.className = "px-5 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition";
+        } else {
+          secEl.classList.add('hidden');
+          navBtn.className = "px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition";
+        }
+      });
+
+      const copyBtn = document.getElementById('copyEmailsBtn');
+      if (section === 'contatos') {
+        copyBtn.classList.remove('hidden');
+        switchContactTab(currentContactTab);
+      } else {
+        copyBtn.classList.add('hidden');
+      }
+
+      if (section === 'documentos') {
+        renderDocs();
+      }
+    }
+
+    function switchContactTab(tab) {
+      currentContactTab = tab;
+
+      ['diretoria', 'ramos', 'capitulos', 'profissionais'].forEach(t => {
+        const btn = document.getElementById(`sub-${t}`);
+        if (t === tab) {
+          btn.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition";
+        } else {
+          btn.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition";
+        }
+      });
+
+      const ramoContainer = document.getElementById('ramoFilterContainer');
+      const searchContainer = document.getElementById('searchContainer');
+      const searchInput = document.getElementById('searchInput');
+
+      if (tab === 'diretoria' || tab === 'profissionais') {
+        ramoContainer.classList.add('hidden');
+        searchContainer.className = "md:col-span-3";
+        document.getElementById('ramoFilter').value = "";
+        searchInput.placeholder = tab === 'diretoria' 
+          ? "Buscar por nome, cargo (SSAC, SSR, Presidente...), e-mail..." 
+          : "Buscar por WIE, YP, Life Members, Capítulo, Nome...";
+      } else {
+        ramoContainer.classList.remove('hidden');
+        searchContainer.className = "md:col-span-2";
+        searchInput.placeholder = "Nome, universidade, capítulo, e-mail...";
+      }
+
+      populateCargoFilter();
+      renderTable();
     }
 
     function populateRamoFilter() {
@@ -148,7 +341,7 @@
     function populateCargoFilter() {
       const select = document.getElementById('cargoFilter');
       select.innerHTML = '<option value="">Todos os Cargos</option>';
-      (cargosPorAba[currentTab] || []).forEach(cargo => {
+      (cargosPorAba[currentContactTab] || []).forEach(cargo => {
         select.innerHTML += `<option value="${cargo}">${cargo}</option>`;
       });
     }
@@ -160,56 +353,6 @@
       [...cats].filter(Boolean).sort().forEach(cat => {
         select.innerHTML += `<option value="${cat}">${cat}</option>`;
       });
-    }
-
-    function switchTab(tab) {
-      currentTab = tab;
-      ['diretoria', 'ramos', 'capitulos', 'profissionais', 'documentos'].forEach(t => {
-        const btn = document.getElementById(`tab-${t}`);
-        if (t === tab) {
-          btn.className = "px-5 py-2.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer";
-        } else {
-          btn.className = "px-5 py-2.5 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer";
-        }
-      });
-
-      const ramoContainer = document.getElementById('ramoFilterContainer');
-      const cargoContainer = document.getElementById('cargoFilterContainer');
-      const catContainer = document.getElementById('categoriaFilterContainer');
-      const searchContainer = document.getElementById('searchContainer');
-      const searchInput = document.getElementById('searchInput');
-      const copyBtn = document.getElementById('copyEmailsBtn');
-
-      searchInput.value = "";
-
-      if (tab === 'documentos') {
-        ramoContainer.classList.add('hidden');
-        cargoContainer.classList.add('hidden');
-        catContainer.classList.remove('hidden');
-        copyBtn.classList.add('hidden');
-        searchContainer.className = "md:col-span-3";
-        searchInput.placeholder = "Buscar tutorial (ex: vTools, OU Analytics, brindes...)";
-      } else {
-        catContainer.classList.add('hidden');
-        cargoContainer.classList.remove('hidden');
-        copyBtn.classList.remove('hidden');
-        populateCargoFilter();
-
-        if (tab === 'diretoria' || tab === 'profissionais') {
-          ramoContainer.classList.add('hidden');
-          searchContainer.className = "md:col-span-3";
-          document.getElementById('ramoFilter').value = "";
-          searchInput.placeholder = tab === 'diretoria' 
-            ? "Buscar por nome, cargo (SSAC, SSR, Presidente...), e-mail..." 
-            : "Buscar por WIE, YP, Life Members, Capítulo, Nome...";
-        } else {
-          ramoContainer.classList.remove('hidden');
-          searchContainer.className = "md:col-span-2";
-          searchInput.placeholder = "Nome, universidade, capítulo, e-mail...";
-        }
-      }
-
-      renderContent();
     }
 
     function formatCapituloBadge(nome) {
@@ -260,23 +403,8 @@
       return 'hover:bg-slate-50';
     }
 
-    function renderContent() {
-      const tableContainer = document.getElementById('tableContainer');
-      const docsContainer = document.getElementById('docsContainer');
-
-      if (currentTab === 'documentos') {
-        tableContainer.classList.add('hidden');
-        docsContainer.classList.remove('hidden');
-        renderDocs();
-      } else {
-        docsContainer.classList.add('hidden');
-        tableContainer.classList.remove('hidden');
-        renderTable();
-      }
-    }
-
     function renderDocs() {
-      const search = document.getElementById('searchInput').value.toLowerCase();
+      const search = document.getElementById('docSearchInput').value.toLowerCase();
       const categoria = document.getElementById('categoriaFilter').value;
       const docsContainer = document.getElementById('docsContainer');
 
@@ -298,8 +426,8 @@
                 <span class="inline-block bg-blue-50 text-[#00629B] border border-blue-200 text-xs font-bold px-2.5 py-1 rounded-md">${d.Categoria || 'Geral'}</span>
                 <span class="text-slate-400 text-lg" title="Documento PDF">📄</span>
               </div>
-              <h3 class="font-bold text-slate-800 text-base mb-2">${d.Titulo || 'Documento sem título'}</h3>
-              <p class="text-slate-600 text-sm mb-4">${d.Descricao || ''}</p>
+              <h3 class="font-bold text-slate-800 text-base mb-2">${d.Titulo || d['Título'] || 'Documento sem título'}</h3>
+              <p class="text-slate-600 text-sm mb-4">${d.Descricao || d['Descrição'] || ''}</p>
             </div>
             <a href="${d.Link || '#'}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-[#00629B] hover:bg-[#004f7d] text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
               Abrir Tutorial / PDF ↗
@@ -308,7 +436,7 @@
         `).join('');
       }
 
-      document.getElementById('resultCount').innerText = `Exibindo ${docs.length} documentos`;
+      document.getElementById('docResultCount').innerText = `Exibindo ${docs.length} documentos`;
     }
 
     function renderTable() {
@@ -319,7 +447,7 @@
       const thead = document.getElementById('tableHead');
       const tbody = document.getElementById('tableBody');
       
-      let data = db[currentTab] || [];
+      let data = db[currentContactTab] || [];
 
       currentFilteredData = data.filter(item => {
         const matchesRamo = !ramo || item.Ramo === ramo;
@@ -330,7 +458,7 @@
         return matchesRamo && matchesCargo && matchesSearch;
       });
 
-      if (currentTab === 'diretoria') {
+      if (currentContactTab === 'diretoria') {
         thead.innerHTML = `<tr>
           <th class="py-3 px-4">Cargo</th>
           <th class="py-3 px-4">Nome</th>
@@ -343,7 +471,7 @@
             <td class="py-3 px-4"><a href="mailto:${d.Email}" class="text-blue-600 hover:underline">${d.Email || '-'}</a></td>
           </tr>`).join('');
       }
-      else if (currentTab === 'ramos') {
+      else if (currentContactTab === 'ramos') {
         thead.innerHTML = `<tr>
           <th class="py-3 px-4">Ramo</th>
           <th class="py-3 px-4">GEOCODE</th>
@@ -362,7 +490,7 @@
             <td class="py-3 px-4"><a href="mailto:${r.Email}" class="text-blue-600 hover:underline">${r.Email || '-'}</a></td>
           </tr>`).join('');
       } 
-      else if (currentTab === 'capitulos') {
+      else if (currentContactTab === 'capitulos') {
         thead.innerHTML = `<tr>
           <th class="py-3 px-4">Ramo</th>
           <th class="py-3 px-4">Capítulo / Grupo de Afinidade</th>
@@ -381,7 +509,7 @@
             <td class="py-3 px-4"><a href="mailto:${c.Email}" class="text-blue-600 hover:underline">${c.Email || '-'}</a></td>
           </tr>`).join('');
       } 
-      else if (currentTab === 'profissionais') {
+      else if (currentContactTab === 'profissionais') {
         thead.innerHTML = `<tr>
           <th class="py-3 px-4">Capítulo / Grupo de Afinidade (WIE, YP, Life Members)</th>
           <th class="py-3 px-4">Cargo</th>
