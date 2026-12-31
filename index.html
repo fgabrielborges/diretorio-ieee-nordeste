@@ -19,10 +19,10 @@
         <img src="logo-ieee-ne.png" alt="Logo IEEE Seção Nordeste Brasil" onerror="this.style.display='none'" class="h-14 w-auto object-contain bg-white/10 p-1.5 rounded-lg">
         <div>
           <h1 class="text-2xl font-bold tracking-tight">Diretório de Contatos - IEEE Seção Nordeste Brasil</h1>
-          <p class="text-blue-100 text-sm">Diretoria da Seção, Ramos Estudantis, Capítulos Técnicos e Grupos de Afinidade</p>
+          <p class="text-blue-100 text-sm">Diretoria da Seção, Ramos Estudantis, Capítulos Técnicos, Grupos de Afinidade e Tutoriais</p>
         </div>
       </div>
-      <button onclick="copyFilteredEmails()" class="bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
+      <button id="copyEmailsBtn" onclick="copyFilteredEmails()" class="bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
         📋 Copiar E-mails Filtrados
       </button>
     </div>
@@ -45,24 +45,33 @@
       <button id="tab-profissionais" onclick="switchTab('profissionais')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">
         Capítulos & Grupos de Afinidade Profissionais (WIE, YP, Life Members)
       </button>
+      <button id="tab-documentos" onclick="switchTab('documentos')" class="px-5 py-2.5 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 cursor-pointer">
+        📚 Documentos & Tutoriais
+      </button>
     </div>
 
     <!-- Barra de Pesquisa e Filtros -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
       <div id="searchContainer" class="md:col-span-3">
         <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Buscar</label>
-        <input type="text" id="searchInput" onkeyup="renderTable()" placeholder="Buscar por nome, cargo, e-mail..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+        <input type="text" id="searchInput" onkeyup="renderContent()" placeholder="Buscar por nome, cargo, e-mail..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
       </div>
       <div id="ramoFilterContainer" class="hidden">
         <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Ramo</label>
-        <select id="ramoFilter" onchange="renderTable()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+        <select id="ramoFilter" onchange="renderContent()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
           <option value="">Todos os Ramos</option>
         </select>
       </div>
-      <div>
+      <div id="cargoFilterContainer">
         <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Cargo</label>
-        <select id="cargoFilter" onchange="renderTable()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+        <select id="cargoFilter" onchange="renderContent()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
           <option value="">Todos os Cargos</option>
+        </select>
+      </div>
+      <div id="categoriaFilterContainer" class="hidden">
+        <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Categoria</label>
+        <select id="categoriaFilter" onchange="renderContent()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+          <option value="">Todas as Categorias</option>
         </select>
       </div>
     </div>
@@ -73,13 +82,16 @@
       <p class="mt-2 text-slate-500 text-sm">Carregando dados da planilha...</p>
     </div>
 
-    <!-- Tabela de Resultados -->
+    <!-- Tabela de Resultados (Abas de Contatos) -->
     <div id="tableContainer" class="hidden bg-white rounded-xl shadow-sm border border-slate-200 overflow-x-auto">
       <table class="w-full text-left border-collapse">
         <thead id="tableHead" class="bg-slate-100 text-slate-600 text-xs uppercase border-b border-slate-200"></thead>
         <tbody id="tableBody" class="divide-y divide-slate-100 text-sm"></tbody>
       </table>
     </div>
+
+    <!-- Grade de Cards (Aba de Documentos) -->
+    <div id="docsContainer" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     
     <p id="resultCount" class="mt-3 text-xs text-slate-500 text-right"></p>
   </main>
@@ -94,9 +106,9 @@
 
   <script>
     // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT (TERMINADA EM /exec)
-    const API_URL = "https://script.google.com/macros/s/AKfycbxRFln1-V7rJBXWTKBmJMrGzZgmS7UMtrImZENc7cy02BrmYDrINUdyvzUAinzMJ9I/exec";
+    const API_URL = "COLE_SUA_URL_AQUI";
 
-    let db = { diretoria: [], ramos: [], capitulos: [], profissionais: [] };
+    let db = { diretoria: [], ramos: [], capitulos: [], profissionais: [], documentos: [] };
     let currentTab = 'diretoria';
     let currentFilteredData = [];
 
@@ -113,9 +125,9 @@
         db = await res.json();
         populateRamoFilter();
         populateCargoFilter();
+        populateCategoriaFilter();
         document.getElementById('loading').classList.add('hidden');
-        document.getElementById('tableContainer').classList.remove('hidden');
-        renderTable();
+        renderContent();
       } catch (err) {
         document.getElementById('loading').innerHTML = `<p class="text-red-600 font-semibold">Erro ao carregar dados. Verifique a URL da API e as permissões da planilha.</p>`;
       }
@@ -136,14 +148,23 @@
     function populateCargoFilter() {
       const select = document.getElementById('cargoFilter');
       select.innerHTML = '<option value="">Todos os Cargos</option>';
-      cargosPorAba[currentTab].forEach(cargo => {
+      (cargosPorAba[currentTab] || []).forEach(cargo => {
         select.innerHTML += `<option value="${cargo}">${cargo}</option>`;
+      });
+    }
+
+    function populateCategoriaFilter() {
+      const select = document.getElementById('categoriaFilter');
+      const cats = new Set((db.documentos || []).map(d => d.Categoria));
+      select.innerHTML = '<option value="">Todas as Categorias</option>';
+      [...cats].filter(Boolean).sort().forEach(cat => {
+        select.innerHTML += `<option value="${cat}">${cat}</option>`;
       });
     }
 
     function switchTab(tab) {
       currentTab = tab;
-      ['diretoria', 'ramos', 'capitulos', 'profissionais'].forEach(t => {
+      ['diretoria', 'ramos', 'capitulos', 'profissionais', 'documentos'].forEach(t => {
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
           btn.className = "px-5 py-2.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer";
@@ -153,24 +174,42 @@
       });
 
       const ramoContainer = document.getElementById('ramoFilterContainer');
+      const cargoContainer = document.getElementById('cargoFilterContainer');
+      const catContainer = document.getElementById('categoriaFilterContainer');
       const searchContainer = document.getElementById('searchContainer');
       const searchInput = document.getElementById('searchInput');
+      const copyBtn = document.getElementById('copyEmailsBtn');
 
-      if (tab === 'diretoria' || tab === 'profissionais') {
+      searchInput.value = "";
+
+      if (tab === 'documentos') {
         ramoContainer.classList.add('hidden');
+        cargoContainer.classList.add('hidden');
+        catContainer.classList.remove('hidden');
+        copyBtn.classList.add('hidden');
         searchContainer.className = "md:col-span-3";
-        document.getElementById('ramoFilter').value = "";
-        searchInput.placeholder = tab === 'diretoria' 
-          ? "Buscar por nome, cargo (SSAC, SSR, Presidente...), e-mail..." 
-          : "Buscar por WIE, YP, Life Members, Capítulo, Nome...";
+        searchInput.placeholder = "Buscar tutorial (ex: vTools, OU Analytics, brindes...)";
       } else {
-        ramoContainer.classList.remove('hidden');
-        searchContainer.className = "md:col-span-2";
-        searchInput.placeholder = "Nome, universidade, capítulo, e-mail...";
+        catContainer.classList.add('hidden');
+        cargoContainer.classList.remove('hidden');
+        copyBtn.classList.remove('hidden');
+        populateCargoFilter();
+
+        if (tab === 'diretoria' || tab === 'profissionais') {
+          ramoContainer.classList.add('hidden');
+          searchContainer.className = "md:col-span-3";
+          document.getElementById('ramoFilter').value = "";
+          searchInput.placeholder = tab === 'diretoria' 
+            ? "Buscar por nome, cargo (SSAC, SSR, Presidente...), e-mail..." 
+            : "Buscar por WIE, YP, Life Members, Capítulo, Nome...";
+        } else {
+          ramoContainer.classList.remove('hidden');
+          searchContainer.className = "md:col-span-2";
+          searchInput.placeholder = "Nome, universidade, capítulo, e-mail...";
+        }
       }
 
-      populateCargoFilter();
-      renderTable();
+      renderContent();
     }
 
     function formatCapituloBadge(nome) {
@@ -219,6 +258,57 @@
         return 'bg-blue-50/60 hover:bg-blue-100/60';
       }
       return 'hover:bg-slate-50';
+    }
+
+    function renderContent() {
+      const tableContainer = document.getElementById('tableContainer');
+      const docsContainer = document.getElementById('docsContainer');
+
+      if (currentTab === 'documentos') {
+        tableContainer.classList.add('hidden');
+        docsContainer.classList.remove('hidden');
+        renderDocs();
+      } else {
+        docsContainer.classList.add('hidden');
+        tableContainer.classList.remove('hidden');
+        renderTable();
+      }
+    }
+
+    function renderDocs() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const categoria = document.getElementById('categoriaFilter').value;
+      const docsContainer = document.getElementById('docsContainer');
+
+      const docs = (db.documentos || []).filter(d => {
+        const matchesCat = !categoria || d.Categoria === categoria;
+        const matchesSearch = !search || Object.values(d).some(val =>
+          val.toString().toLowerCase().includes(search)
+        );
+        return matchesCat && matchesSearch;
+      });
+
+      if (docs.length === 0) {
+        docsContainer.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-xl border border-slate-200 text-slate-500 text-sm">Nenhum documento encontrado. Adicione linhas na aba <strong>Documentos</strong> da sua planilha.</div>`;
+      } else {
+        docsContainer.innerHTML = docs.map(d => `
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="inline-block bg-blue-50 text-[#00629B] border border-blue-200 text-xs font-bold px-2.5 py-1 rounded-md">${d.Categoria || 'Geral'}</span>
+                <span class="text-slate-400 text-lg" title="Documento PDF">📄</span>
+              </div>
+              <h3 class="font-bold text-slate-800 text-base mb-2">${d.Titulo || 'Documento sem título'}</h3>
+              <p class="text-slate-600 text-sm mb-4">${d.Descricao || ''}</p>
+            </div>
+            <a href="${d.Link || '#'}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-[#00629B] hover:bg-[#004f7d] text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
+              Abrir Tutorial / PDF ↗
+            </a>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('resultCount').innerText = `Exibindo ${docs.length} documentos`;
     }
 
     function renderTable() {
