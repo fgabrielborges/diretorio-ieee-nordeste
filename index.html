@@ -44,6 +44,15 @@
       <button id="nav-documentos" onclick="switchSection('documentos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
         📚 Documentos & Tutoriais
       </button>
+      <button id="nav-financiamentos" onclick="switchSection('financiamentos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        💰 Financiamentos
+      </button>
+      <button id="nav-dei" onclick="switchSection('dei')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        🤝 DEI
+      </button>
+      <button id="nav-eventos" onclick="switchSection('eventos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        📅 Eventos
+      </button>
     </div>
   </nav>
 
@@ -254,6 +263,83 @@
       <p id="docResultCount" class="mt-3 text-xs text-slate-500 text-right"></p>
     </section>
 
+    <!-- ==================== SEÇÃO: FINANCIAMENTOS ==================== -->
+    <section id="section-financiamentos" class="hidden">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+        <div class="md:col-span-3">
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Buscar Financiamento</label>
+          <input type="text" id="finSearchInput" onkeyup="renderFinanciamentos()" placeholder="Buscar por edital, bolsa, evento, viagem..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Filtrar por Categoria</label>
+          <select id="finCategoriaFilter" onchange="renderFinanciamentos()" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
+            <option value="">Todas as Categorias</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="finContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <p id="finResultCount" class="mt-3 text-xs text-slate-500 text-right"></p>
+    </section>
+
+    <!-- ==================== SEÇÃO: DEI ==================== -->
+    <section id="section-dei" class="hidden space-y-6">
+      <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="inline-block bg-purple-100 text-purple-800 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+          Diversidade, Equidade e Inclusão
+        </span>
+        <h2 class="text-2xl font-bold text-slate-800 mb-3">DEI na Seção Nordeste Brasil</h2>
+        <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-3xl">
+          <!-- EDITE ESTE TEXTO QUANDO QUISER -->
+          Escreva aqui a apresentação sobre as iniciativas de Diversidade, Equidade e Inclusão (DEI) da IEEE Seção Nordeste Brasil, como a Seção promove um ambiente acolhedor e representativo nos Ramos Estudantis, Capítulos Técnicos e Grupos de Afinidade.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition-shadow">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="inline-block bg-purple-50 text-purple-800 border border-purple-200 text-xs font-bold px-2.5 py-1 rounded-md">Manual Oficial</span>
+              <span class="text-slate-400 text-lg" title="Documento PDF">📘</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-2">Manual de DEI da Seção Nordeste Brasil</h3>
+            <p class="text-slate-600 text-sm mb-4">Guia prático com diretrizes, boas práticas e ações de inclusão para diretorias e membros dos Ramos Estudantis.</p>
+          </div>
+          <a href="https://drive.google.com/file/d/1fqrKo9mh6aW-IrMUSO3QthqL89SabDp3/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-[#00629B] hover:bg-[#004f7d] text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
+            Abrir Manual de DEI / PDF ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SEÇÃO: EVENTOS (SUB-ABA RSR) ==================== -->
+    <section id="section-eventos" class="hidden space-y-6">
+      <div class="flex flex-wrap gap-2">
+        <button id="subevento-rsr" onclick="switchEventosTab('rsr')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition">
+          🎯 RSR — Reunião de Seção e Ramos
+        </button>
+      </div>
+
+      <div id="eventos-tab-rsr" class="space-y-6">
+        <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+          <span class="inline-block bg-blue-50 text-[#00629B] border border-blue-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+            Principal Encontro Estudantil da Seção
+          </span>
+          <h2 class="text-2xl font-bold text-slate-800 mb-3">O que é a RSR?</h2>
+          <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-3xl">
+            <!-- EDITE ESTE TEXTO QUANDO QUISER -->
+            Escreva aqui a apresentação sobre a RSR (Reunião de Seção e Ramos), sua origem no Domingo de Ramos, importância para a integração dos Ramos Estudantis da Seção Nordeste Brasil, capacitação de lideranças e troca de experiências entre capítulos.
+          </p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-800 mb-1">Histórico de Edições e Cidades-Sede da RSR</h3>
+          <p class="text-xs text-slate-500 mb-6">Trajetória do encontro de 2005 até 2027</p>
+          <div id="rsrTimelineContainer" class="relative border-l-2 border-[#00629B]/30 ml-3 space-y-5 pl-6"></div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Modal de Detalhes do Ramo (Mini-gráfico + Capítulos da Planilha) -->
@@ -295,7 +381,6 @@
   </footer>
 
   <script>
-    // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT (TERMINADA EM /exec)
     const API_URL = "https://script.google.com/macros/s/AKfycbxRFln1-V7rJBXWTKBmJMrGzZgmS7UMtrImZENc7cy02BrmYDrINUdyvzUAinzMJ9I/exec";
 
     // ==================== DADOS HISTÓRICOS EMBUTIDOS (2000–2026) ====================
@@ -341,7 +426,23 @@
       { code:"STB60229023", sigla:"IFRN", nome:"Federal Institute of Rio Grande do Norte", ano:2025, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,31,24] }
     ];
 
-    let db = { diretoria: [], ramos: [], capitulos: [], profissionais: [], documentos: [] };
+    const rsrHistory = [
+      { ano: "2005", local: "Bahia", desc: "Primeiro Domingo de Ramos na Bahia (precursor da RSR)", status: "passado" },
+      { ano: "2013", local: "Salvador - BA", desc: "Domingo de Ramos em Salvador", status: "passado" },
+      { ano: "2015", local: "Juazeiro - BA", desc: "Domingo de Ramos em Juazeiro - Bahia", status: "passado" },
+      { ano: "2016", local: "Campina Grande - PB", desc: "RSR (nome atual) em Campina Grande realizada pelos Ramos UFCG e IFPB CG", status: "passado" },
+      { ano: "2017", local: "Salvador - BA", desc: "RSR na UNIFACS e UFBA em Salvador", status: "passado" },
+      { ano: "2019", local: "Natal - RN", desc: "RSR em Natal pelo ramo UFRN", status: "passado" },
+      { ano: "2020", local: "Online", desc: "Edição Online organizada pelo ramo UFRB", status: "online" },
+      { ano: "2021", local: "Online", desc: "Edição Online", status: "online" },
+      { ano: "2022", local: "Online", desc: "Edição Online", status: "online" },
+      { ano: "2023", local: "Campina Grande - PB", desc: "RSR em Campina Grande pelo ramo UFCG", status: "passado" },
+      { ano: "2025", local: "Fortaleza - CE", desc: "RSR em Fortaleza pelo ramo UFC", status: "passado" },
+      { ano: "2026", local: "Salvador - BA", desc: "RSR em Salvador pelo ramo UFBA", status: "passado" },
+      { ano: "2027", local: "A definir", desc: "?", status: "futuro" }
+    ];
+
+    let db = { diretoria: [], ramos: [], capitulos: [], profissionais: [], documentos: [], financiamentos: [] };
     let currentSection = 'home';
     let currentContactTab = 'diretoria';
     let currentFilteredData = [];
@@ -381,9 +482,11 @@
         updateStats();
         renderRamosMural();
         renderTimeline();
+        renderRsrTimeline();
         populateRamoFilter();
         populateCargoFilter();
         populateCategoriaFilter();
+        populateFinCategoriaFilter();
         document.getElementById('loading').classList.add('hidden');
         switchSection('home');
         initSectionChart();
@@ -472,45 +575,44 @@
     }
 
     function renderRamosMural() {
-  const grid = document.getElementById('ramosCardsGrid');
-  const list = ramosHistory.filter(r => r.status === 'ativo' || r.status === 'inativo');
+      const grid = document.getElementById('ramosCardsGrid');
+      const list = ramosHistory.filter(r => r.status === 'ativo' || r.status === 'inativo');
 
-  grid.innerHTML = list.map(r => {
-    const lastVal = r.data.length ? r.data[r.data.length - 1] : null;
-    const isInativo = r.status === 'inativo';
-    // Transforma a sigla em nome de arquivo (ex: "UFAL" -> "ufal.png", "IFBA-SSA" -> "ifba-ssa.png")
-    const slug = r.sigla.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+      grid.innerHTML = list.map(r => {
+        const lastVal = r.data.length ? r.data[r.data.length - 1] : null;
+        const isInativo = r.status === 'inativo';
+        const slug = r.sigla.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
 
-    return `
-      <div class="bg-white rounded-xl border ${isInativo ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-        <div>
-          <div class="flex items-start justify-between gap-2 mb-3">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-xs font-bold bg-blue-50 text-[#00629B] px-2.5 py-0.5 rounded-md border border-blue-200">Desde ${r.ano}</span>
-              ${isInativo ? `<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md border border-amber-200">Inativo</span>` : ''}
+        return `
+          <div class="bg-white rounded-xl border ${isInativo ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold bg-blue-50 text-[#00629B] px-2.5 py-0.5 rounded-md border border-blue-200">Desde ${r.ano}</span>
+                  ${isInativo ? `<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md border border-amber-200">Inativo</span>` : ''}
+                </div>
+                <span class="text-xs text-slate-400 font-mono">${r.code}</span>
+              </div>
+
+              <div class="h-20 w-full flex items-center justify-center bg-slate-50/70 rounded-lg border border-slate-100 p-2 mb-3">
+                <img src="${slug}.png" alt="Logo IEEE ${r.sigla}" onerror="this.parentElement.style.display='none'" class="max-h-full max-w-full object-contain">
+              </div>
+
+              <h4 class="font-bold text-slate-800 text-lg leading-tight">${r.sigla}</h4>
+              <p class="text-xs text-slate-500 mt-1 mb-4">${r.nome}</p>
             </div>
-            <span class="text-xs text-slate-400 font-mono">${r.code}</span>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+              <div class="text-xs text-slate-600">
+                <span class="font-extrabold text-[#00629B] text-base">${lastVal ?? '-'}</span> membros (2026)
+              </div>
+              <button onclick="openRamoModal('${r.code}')" class="text-xs font-semibold text-[#00629B] hover:underline cursor-pointer">
+                Ver detalhes →
+              </button>
+            </div>
           </div>
-
-          <div class="h-20 w-full flex items-center justify-center bg-slate-50/70 rounded-lg border border-slate-100 p-2 mb-3">
-            <img src="${slug}.png" alt="Logo IEEE ${r.sigla}" onerror="this.parentElement.style.display='none'" class="max-h-full max-w-full object-contain">
-          </div>
-
-          <h4 class="font-bold text-slate-800 text-lg leading-tight">${r.sigla}</h4>
-          <p class="text-xs text-slate-500 mt-1 mb-4">${r.nome}</p>
-        </div>
-        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-          <div class="text-xs text-slate-600">
-            <span class="font-extrabold text-[#00629B] text-base">${lastVal ?? '-'}</span> membros (2026)
-          </div>
-          <button onclick="openRamoModal('${r.code}')" class="text-xs font-semibold text-[#00629B] hover:underline cursor-pointer">
-            Ver detalhes →
-          </button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
+        `;
+      }).join('');
+    }
 
     function renderTimeline() {
       const container = document.getElementById('timelineContainer');
@@ -530,6 +632,32 @@
                 <span class="text-[11px] font-mono text-slate-400">${r.code}</span>
                 ${getStatusBadge(r.status)}
               </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderRsrTimeline() {
+      const container = document.getElementById('rsrTimelineContainer');
+      if (!container) return;
+      container.innerHTML = rsrHistory.map(e => {
+        const dotColor = e.status === 'futuro' ? 'bg-amber-500' : (e.status === 'online' ? 'bg-sky-500' : 'bg-[#00629B]');
+        const yearColor = e.status === 'futuro' ? 'text-amber-700' : (e.status === 'online' ? 'text-sky-700' : 'text-[#00629B]');
+        const badge = e.status === 'futuro'
+          ? `<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Próxima</span>`
+          : (e.status === 'online' ? `<span class="text-[11px] font-bold bg-sky-100 text-sky-800 px-2 py-0.5 rounded-full">Online</span>` : '');
+
+        return `
+          <div class="relative">
+            <div class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full border-2 border-white ${dotColor}"></div>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold ${yearColor} mr-2">${e.ano}</span>
+                <span class="font-bold text-slate-800 text-sm">${e.local}</span>
+                <span class="text-slate-500 text-xs block sm:inline sm:ml-2">${e.desc}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">${badge}</div>
             </div>
           </div>
         `;
@@ -600,7 +728,7 @@
     function switchSection(section) {
       currentSection = section;
 
-      ['home', 'ramos', 'contatos', 'documentos'].forEach(s => {
+      ['home', 'ramos', 'contatos', 'documentos', 'financiamentos', 'dei', 'eventos'].forEach(s => {
         const secEl = document.getElementById(`section-${s}`);
         const navBtn = document.getElementById(`nav-${s}`);
         if (s === section) {
@@ -621,6 +749,7 @@
       }
 
       if (section === 'documentos') renderDocs();
+      if (section === 'financiamentos') renderFinanciamentos();
     }
 
     function switchRamosTab(tab) {
@@ -636,6 +765,11 @@
         }
       });
       if (tab === 'grafico') initBranchesChart();
+    }
+
+    function switchEventosTab(tab) {
+      // Reservado para futuras sub-abas de Eventos
+      document.getElementById('eventos-tab-rsr').classList.remove('hidden');
     }
 
     function switchContactTab(tab) {
@@ -692,6 +826,16 @@
     function populateCategoriaFilter() {
       const select = document.getElementById('categoriaFilter');
       const cats = new Set((db.documentos || []).map(d => d.Categoria));
+      select.innerHTML = '<option value="">Todas as Categorias</option>';
+      [...cats].filter(Boolean).sort().forEach(cat => {
+        select.innerHTML += `<option value="${cat}">${cat}</option>`;
+      });
+    }
+
+    function populateFinCategoriaFilter() {
+      const select = document.getElementById('finCategoriaFilter');
+      if (!select) return;
+      const cats = new Set((db.financiamentos || []).map(f => f.Categoria));
       select.innerHTML = '<option value="">Todas as Categorias</option>';
       [...cats].filter(Boolean).sort().forEach(cat => {
         select.innerHTML += `<option value="${cat}">${cat}</option>`;
@@ -780,6 +924,43 @@
       }
 
       document.getElementById('docResultCount').innerText = `Exibindo ${docs.length} documentos`;
+    }
+
+    function renderFinanciamentos() {
+      const search = (document.getElementById('finSearchInput')?.value || '').toLowerCase();
+      const categoria = document.getElementById('finCategoriaFilter')?.value || '';
+      const container = document.getElementById('finContainer');
+      if (!container) return;
+
+      const list = (db.financiamentos || []).filter(f => {
+        const matchesCat = !categoria || f.Categoria === categoria;
+        const matchesSearch = !search || Object.values(f).some(val =>
+          val.toString().toLowerCase().includes(search)
+        );
+        return matchesCat && matchesSearch;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-xl border border-slate-200 text-slate-500 text-sm">Nenhum financiamento cadastrado ainda.</div>`;
+      } else {
+        container.innerHTML = list.map(f => `
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition-shadow">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold px-2.5 py-1 rounded-md">${f.Categoria || 'Financiamento'}</span>
+                <span class="text-slate-400 text-lg" title="Edital PDF">💰</span>
+              </div>
+              <h3 class="font-bold text-slate-800 text-base mb-2">${f.Titulo || f['Título'] || 'Financiamento sem título'}</h3>
+              <p class="text-slate-600 text-sm mb-4">${f.Descricao || f['Descrição'] || ''}</p>
+            </div>
+            <a href="${f.Link || '#'}" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-[#00629B] hover:bg-[#004f7d] text-white font-semibold py-2 px-4 rounded-lg text-sm transition">
+              Abrir Edital / PDF ↗
+            </a>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('finResultCount').innerText = `Exibindo ${list.length} financiamentos`;
     }
 
     function renderTable() {
