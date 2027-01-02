@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal IEEE Seção Nordeste Brasil</title>
+  <title>Plataforma do SAC — IEEE Seção Nordeste Brasil</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -19,8 +19,8 @@
       <div class="flex items-center gap-4 text-center md:text-left">
         <img src="logo-ieee-ne.png" alt="Logo IEEE Seção Nordeste Brasil" onerror="this.style.display='none'" class="h-14 w-auto object-contain bg-white/10 p-1.5 rounded-lg">
         <div>
-          <h1 class="text-2xl font-bold tracking-tight">IEEE Seção Nordeste Brasil</h1>
-          <p class="text-blue-100 text-sm">Portal do Comitê de Atividades Estudantis (SAC), Ramos, Contatos e Tutoriais</p>
+          <h1 class="text-2xl font-bold tracking-tight">Plataforma do SAC — IEEE Seção Nordeste Brasil</h1>
+          <p class="text-blue-100 text-sm">Comitê de Atividades Estudantis (SAC) • Ramos, Lideranças, Memória e Tutoriais</p>
         </div>
       </div>
       <button id="copyEmailsBtn" onclick="copyFilteredEmails()" class="hidden bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
@@ -64,7 +64,7 @@
         <span class="inline-block bg-white/20 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
           Comitê de Atividades Estudantis (SAC)
         </span>
-        <h2 class="text-2xl md:text-3xl font-bold mb-3">Bem-vindo ao Portal da IEEE Seção Nordeste Brasil</h2>
+        <h2 class="text-2xl md:text-3xl font-bold mb-3">Bem-vindo à Plataforma do SAC da Seção Nordeste Brasil</h2>
         <p class="text-blue-100 max-w-3xl text-sm md:text-base leading-relaxed mb-6">
           O <strong>Student Activities Committee (SAC)</strong> apoia, conecta e fortalece os Ramos Estudantis, Capítulos Técnicos e Grupos de Afinidade em todo o Nordeste. Aqui você encontra a história da Seção, os contatos oficiais das lideranças e manuais práticos para a gestão da sua unidade.
         </p>
@@ -289,7 +289,7 @@
   <!-- Rodapé -->
   <footer class="bg-white border-t border-slate-200 mt-12 py-5">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
-      <p>IEEE Seção Nordeste Brasil — Portal Oficial de Lideranças e Memória Institucional</p>
+      <p>Plataforma do SAC — IEEE Seção Nordeste Brasil</p>
       <p>Desenvolvido por <span class="font-semibold text-[#00629B]">Gabriel Borges</span></p>
     </div>
   </footer>
@@ -310,35 +310,35 @@
     const branchesTotalByYear = [7,18,24,86,258,531,294,304,242,167,239,202,218,294,261,208,230,412,407,470,633,376,347,392,659,720,881];
 
     const ramosHistory = [
-      { code:"STB93051", sigla:"UFBA", nome:"Federal University of Bahia", ano:1983, ativo:true, data:[0,6,6,63,118,93,105,105,100,103,82,61,46,53,43,27,38,39,33,52,54,31,20,20,45,46,64] },
-      { code:"STB62081", sigla:"UFC", nome:"Federal University of Ceara", ano:2002, ativo:true, data:[null,null,18,19,10,4,10,2,2,1,11,7,14,17,24,22,16,12,6,16,15,23,29,27,89,81,100] },
-      { code:"STB63441", sigla:"FATEC-BA", nome:"Faculdade de Tecnologia e Ciencias-Bahia", ano:2004, ativo:false, data:[] },
-      { code:"STB63451", sigla:"UNIFACS", nome:"Universidad del Salvador (UNIFACS)", ano:2004, ativo:false, data:[] },
-      { code:"STB63461", sigla:"AREA 1", nome:"Faculdade de Ciencia E Tec-Area 1 Northeast", ano:2004, ativo:false, data:[] },
-      { code:"STB64641", sigla:"Ruy Barbosa", nome:"Faculdade Ruy Barbosa", ano:2005, ativo:false, data:[] },
-      { code:"STB64651", sigla:"IFBA-SSA", nome:"Instituto Federal da Bahia (Salvador)", ano:2005, ativo:true, data:[null,null,null,null,null,101,47,41,30,14,21,20,28,24,13,7,2,0,17,5,25,6,1,1,4,4,3] },
-      { code:"STB66301", sigla:"UFRN", nome:"Universidade Federal do Rio Grande do Norte", ano:2007, ativo:true, data:[null,null,null,null,null,null,null,0,2,12,13,22,22,21,19,8,10,31,37,55,40,21,17,38,69,112,193] },
-      { code:"STB04261", sigla:"IFPB-JPA", nome:"Inst Fed da Paraiba - João Pessoa", ano:2009, ativo:true, data:[null,null,null,null,null,null,null,null,null,10,33,24,40,40,18,15,6,13,22,18,28,2,6,12,22,23,11] },
-      { code:"STB05141", sigla:"UFCG", nome:"Universidade Federal de Campina Grande", ano:2009, ativo:true, data:[null,null,null,null,null,null,null,null,null,7,4,4,12,28,59,61,63,107,95,111,117,70,75,64,129,111,125] },
-      { code:"STB06891", sigla:"SENAI CIMATEC", nome:"Faculdade de Tecnologia Senai Cimatec", ano:2010, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,14,11,2,2,6,4,1,34,50,19,47,16,26,18,16,4,9] },
-      { code:"STB09421", sigla:"Fac. Nobre", nome:"Faculdade Nobre de Feira de Santana", ano:2011, ativo:false, data:[] },
-      { code:"STB11151", sigla:"UEFS", nome:"Universidade Estadual de Feira de Santana", ano:2012, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,18,16,7,2,0,6,17,7,15,12,19,20,16,12,15] },
-      { code:"STB13561", sigla:"IFPB-CG", nome:"Federal Institute of Paraiba - Campina Grande", ano:2013, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,19,13,8,14,26,8,11,16,5,65,19,21,17,17] },
-      { code:"STB13801", sigla:"UNIVASF", nome:"Universidade Federal do Vale do Sao Francisco", ano:2013, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,12,15,33,18,22,19,14,20,5,null,1,0,null,null] },
-      { code:"STB14711", sigla:"UFPB", nome:"Universidade Federal da Paraiba", ano:2013, ativo:true, data:[7,12,0,4,9,4,3,null,null,null,null,null,null,19,4,2,10,48,30,41,50,15,21,26,59,40,52] },
-      { code:"STB20150", sigla:"UFRB", nome:"Universidade Federal do Reconcavo da Bahia", ano:2016, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,23,16,3,1,1,4,12,27] },
-      { code:"STB10043", sigla:"UFAL", nome:"Universidade Federal de Alagoas", ano:2017, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,22,13,14,24,16,14,12,9,22,41] },
-      { code:"STB11416", sigla:"IFBA-PA", nome:"Instituto Federal da Bahia - Paulo Afonso", ano:2018, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,29,27,39,57,21,13,27,33,22,55] },
-      { code:"STB11448", sigla:"UFRPE", nome:"Universidade Federal Rural de Pernambuco", ano:2019, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,9,8,7,3,3,1,1,1] },
-      { code:"STB11449", sigla:"Jorge Amado", nome:"Faculdades Jorge Amado", ano:2019, ativo:false, data:[] },
-      { code:"STB99373", sigla:"UFERSA", nome:"Universidade Federal Rural do Semi-Arido", ano:2020, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,64,36,40,32,38,33,30] },
-      { code:"STB99374", sigla:"UFPE", nome:"Universidade Federal de Pernambuco", ano:2020, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,12,13,13,15,21,28,30] },
-      { code:"STB39666", sigla:"IFBA-VC", nome:"IFBA - Campus Vitoria da Conquista", ano:2021, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,34,25,19,39,21,9] },
-      { code:"STB99072", sigla:"UFC-Sobral", nome:"Universidade Federal do Ceara - Sobral", ano:2021, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,23,9,4,2,2,5] },
-      { code:"STB99100", sigla:"UFERSA-Caraúbas", nome:"UFERSA - Caraubas", ano:2021, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11,1,11,1,8,0] },
-      { code:"STB60020518", sigla:"UFS", nome:"Federal University of Sergipe", ano:2023, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,22,41,61,53] },
-      { code:"STB60060452", sigla:"UPE", nome:"University of Pernambuco", ano:2025, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,29,17] },
-      { code:"STB60229023", sigla:"IFRN", nome:"Federal Institute of Rio Grande do Norte", ano:2025, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,31,24] }
+      { code:"STB93051", sigla:"UFBA", nome:"Federal University of Bahia", ano:1983, status:"ativo", data:[0,6,6,63,118,93,105,105,100,103,82,61,46,53,43,27,38,39,33,52,54,31,20,20,45,46,64] },
+      { code:"STB62081", sigla:"UFC", nome:"Federal University of Ceara", ano:2002, status:"ativo", data:[null,null,18,19,10,4,10,2,2,1,11,7,14,17,24,22,16,12,6,16,15,23,29,27,89,81,100] },
+      { code:"STB63441", sigla:"FATEC-BA", nome:"Faculdade de Tecnologia e Ciencias-Bahia", ano:2004, status:"extinto", data:[] },
+      { code:"STB63451", sigla:"UNIFACS", nome:"Universidad del Salvador (UNIFACS)", ano:2004, status:"inativo", data:[] },
+      { code:"STB63461", sigla:"AREA 1", nome:"Faculdade de Ciencia E Tec-Area 1 Northeast", ano:2004, status:"extinto", data:[] },
+      { code:"STB64641", sigla:"Ruy Barbosa", nome:"Faculdade Ruy Barbosa", ano:2005, status:"extinto", data:[] },
+      { code:"STB64651", sigla:"IFBA-SSA", nome:"Instituto Federal da Bahia (Salvador)", ano:2005, status:"inativo", data:[null,null,null,null,null,101,47,41,30,14,21,20,28,24,13,7,2,0,17,5,25,6,1,1,4,4,3] },
+      { code:"STB66301", sigla:"UFRN", nome:"Universidade Federal do Rio Grande do Norte", ano:2007, status:"ativo", data:[null,null,null,null,null,null,null,0,2,12,13,22,22,21,19,8,10,31,37,55,40,21,17,38,69,112,193] },
+      { code:"STB04261", sigla:"IFPB-JPA", nome:"Inst Fed da Paraiba - João Pessoa", ano:2009, status:"ativo", data:[null,null,null,null,null,null,null,null,null,10,33,24,40,40,18,15,6,13,22,18,28,2,6,12,22,23,11] },
+      { code:"STB05141", sigla:"UFCG", nome:"Universidade Federal de Campina Grande", ano:2009, status:"ativo", data:[null,null,null,null,null,null,null,null,null,7,4,4,12,28,59,61,63,107,95,111,117,70,75,64,129,111,125] },
+      { code:"STB06891", sigla:"SENAI CIMATEC", nome:"Faculdade de Tecnologia Senai Cimatec", ano:2010, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,14,11,2,2,6,4,1,34,50,19,47,16,26,18,16,4,9] },
+      { code:"STB09421", sigla:"Fac. Nobre", nome:"Faculdade Nobre de Feira de Santana", ano:2011, status:"extinto", data:[] },
+      { code:"STB11151", sigla:"UEFS", nome:"Universidade Estadual de Feira de Santana", ano:2012, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,18,16,7,2,0,6,17,7,15,12,19,20,16,12,15] },
+      { code:"STB13561", sigla:"IFPB-CG", nome:"Federal Institute of Paraiba - Campina Grande", ano:2013, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,19,13,8,14,26,8,11,16,5,65,19,21,17,17] },
+      { code:"STB13801", sigla:"UNIVASF", nome:"Universidade Federal do Vale do Sao Francisco", ano:2013, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,12,15,33,18,22,19,14,20,5,null,1,0,null,null] },
+      { code:"STB14711", sigla:"UFPB", nome:"Universidade Federal da Paraiba", ano:2013, status:"ativo", data:[7,12,0,4,9,4,3,null,null,null,null,null,null,19,4,2,10,48,30,41,50,15,21,26,59,40,52] },
+      { code:"STB20150", sigla:"UFRB", nome:"Universidade Federal do Reconcavo da Bahia", ano:2016, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,23,16,3,1,1,4,12,27] },
+      { code:"STB10043", sigla:"UFAL", nome:"Universidade Federal de Alagoas", ano:2017, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,22,13,14,24,16,14,12,9,22,41] },
+      { code:"STB11416", sigla:"IFBA-PA", nome:"Instituto Federal da Bahia - Paulo Afonso", ano:2018, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,29,27,39,57,21,13,27,33,22,55] },
+      { code:"STB11448", sigla:"UFRPE", nome:"Universidade Federal Rural de Pernambuco", ano:2019, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,9,8,7,3,3,1,1,1] },
+      { code:"STB11449", sigla:"Jorge Amado", nome:"Faculdades Jorge Amado", ano:2019, status:"extinto", data:[] },
+      { code:"STB99373", sigla:"UFERSA", nome:"Universidade Federal Rural do Semi-Arido", ano:2020, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,64,36,40,32,38,33,30] },
+      { code:"STB99374", sigla:"UFPE", nome:"Universidade Federal de Pernambuco", ano:2020, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,12,13,13,15,21,28,30] },
+      { code:"STB39666", sigla:"IFBA-VC", nome:"IFBA - Campus Vitoria da Conquista", ano:2021, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,34,25,19,39,21,9] },
+      { code:"STB99072", sigla:"UFC-Sobral", nome:"Universidade Federal do Ceara - Sobral", ano:2021, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,23,9,4,2,2,5] },
+      { code:"STB99100", sigla:"UFERSA-Caraúbas", nome:"UFERSA - Caraubas", ano:2021, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11,1,11,1,8,0] },
+      { code:"STB60020518", sigla:"UFS", nome:"Federal University of Sergipe", ano:2023, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,22,41,61,53] },
+      { code:"STB60060452", sigla:"UPE", nome:"University of Pernambuco", ano:2025, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,29,17] },
+      { code:"STB60229023", sigla:"IFRN", nome:"Federal Institute of Rio Grande do Norte", ano:2025, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,31,24] }
     ];
 
     let db = { diretoria: [], ramos: [], capitulos: [], profissionais: [], documentos: [] };
@@ -355,6 +355,24 @@
       capitulos: ["Presidente", "Vice-presidente", "Secretário", "Tesoureiro", "Webmaster", "Tutor"],
       profissionais: ["Presidente", "Vice-presidente", "Secretário", "Tesoureiro"]
     };
+
+    function normalizeRamo(str) {
+      return (str || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/gi, '')
+        .toLowerCase();
+    }
+
+    function getStatusBadge(status) {
+      if (status === 'ativo') {
+        return `<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Ativo</span>`;
+      }
+      if (status === 'inativo') {
+        return `<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Inativo</span>`;
+      }
+      return `<span class="text-[11px] font-semibold bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">Não existe mais</span>`;
+    }
 
     async function fetchData() {
       try {
@@ -379,7 +397,7 @@
       const capitulosUnicos = new Set((db.capitulos || []).map(c => `${c.Ramo || ''}-${c.Capitulo || ''}`.trim()).filter(k => k !== '-'));
       const totalDocs = (db.documentos || []).length;
 
-      document.getElementById('stat-ramos').innerText = ramosUnicos.size || ramosHistory.filter(r => r.ativo).length;
+      document.getElementById('stat-ramos').innerText = ramosUnicos.size || ramosHistory.filter(r => r.status === 'ativo').length;
       document.getElementById('stat-capitulos').innerText = capitulosUnicos.size;
       document.getElementById('stat-documentos').innerText = totalDocs;
     }
@@ -455,15 +473,19 @@
 
     function renderRamosMural() {
       const grid = document.getElementById('ramosCardsGrid');
-      const ativos = ramosHistory.filter(r => r.ativo);
+      const list = ramosHistory.filter(r => r.status === 'ativo' || r.status === 'inativo');
 
-      grid.innerHTML = ativos.map(r => {
+      grid.innerHTML = list.map(r => {
         const lastVal = r.data.length ? r.data[r.data.length - 1] : null;
+        const isInativo = r.status === 'inativo';
         return `
-          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div class="bg-white rounded-xl border ${isInativo ? 'border-amber-200 bg-amber-50/20' : 'border-slate-200'} p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
             <div>
               <div class="flex items-start justify-between gap-2 mb-3">
-                <span class="text-xs font-bold bg-blue-50 text-[#00629B] px-2.5 py-0.5 rounded-md border border-blue-200">Desde ${r.ano}</span>
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-bold bg-blue-50 text-[#00629B] px-2.5 py-0.5 rounded-md border border-blue-200">Desde ${r.ano}</span>
+                  ${isInativo ? `<span class="text-[11px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md border border-amber-200">Inativo</span>` : ''}
+                </div>
                 <span class="text-xs text-slate-400 font-mono">${r.code}</span>
               </div>
               <h4 class="font-bold text-slate-800 text-lg leading-tight">${r.sigla}</h4>
@@ -484,43 +506,41 @@
 
     function renderTimeline() {
       const container = document.getElementById('timelineContainer');
-      container.innerHTML = ramosHistory.map(r => `
-        <div class="relative">
-          <div class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full border-2 border-white ${r.ativo ? 'bg-[#00629B]' : 'bg-slate-400'}"></div>
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <span class="text-xs font-extrabold ${r.ativo ? 'text-[#00629B]' : 'text-slate-500'} mr-2">${r.ano}</span>
-              <span class="font-bold text-slate-800 text-sm">${r.sigla}</span>
-              <span class="text-slate-500 text-xs block sm:inline sm:ml-2">${r.nome}</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span class="text-[11px] font-mono text-slate-400">${r.code}</span>
-              ${r.ativo 
-                ? `<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Ativo</span>`
-                : `<span class="text-[11px] font-semibold bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">Não existe mais</span>`
-              }
+      container.innerHTML = ramosHistory.map(r => {
+        const dotColor = r.status === 'ativo' ? 'bg-[#00629B]' : (r.status === 'inativo' ? 'bg-amber-500' : 'bg-slate-400');
+        const yearColor = r.status === 'ativo' ? 'text-[#00629B]' : (r.status === 'inativo' ? 'text-amber-700' : 'text-slate-500');
+        return `
+          <div class="relative">
+            <div class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full border-2 border-white ${dotColor}"></div>
+            <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-extrabold ${yearColor} mr-2">${r.ano}</span>
+                <span class="font-bold text-slate-800 text-sm">${r.sigla}</span>
+                <span class="text-slate-500 text-xs block sm:inline sm:ml-2">${r.nome}</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-[11px] font-mono text-slate-400">${r.code}</span>
+                ${getStatusBadge(r.status)}
+              </div>
             </div>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function openRamoModal(code) {
       const r = ramosHistory.find(item => item.code === code);
       if (!r) return;
 
-      document.getElementById('modalGeocode').innerText = r.code;
+      document.getElementById('modalGeocode').innerHTML = `${r.code} ${r.status === 'inativo' ? '• <span class="text-amber-700">Inativo</span>' : ''}`;
       document.getElementById('modalRamoTitle').innerText = r.sigla;
       document.getElementById('modalRamoMeta').innerText = `${r.nome} • Fundado em ${r.ano}`;
 
-      // Busca capítulos correspondentes na planilha
       const capContainer = document.getElementById('modalChapters');
+      const targetNorm = normalizeRamo(r.sigla);
       const caps = [...new Set(
         (db.capitulos || [])
-          .filter(c => {
-            const name = (c.Ramo || '').toLowerCase();
-            return name.includes(r.sigla.toLowerCase()) || r.sigla.toLowerCase().includes(name);
-          })
+          .filter(c => normalizeRamo(c.Ramo) === targetNorm)
           .map(c => c.Capitulo)
           .filter(Boolean)
       )];
@@ -533,7 +553,8 @@
         closeRamoModal();
         switchSection('contatos');
         switchContactTab('capitulos');
-        document.getElementById('searchInput').value = r.sigla;
+        document.getElementById('ramoFilter').value = r.sigla;
+        document.getElementById('searchInput').value = '';
         renderTable();
       };
 
@@ -548,8 +569,8 @@
           datasets: [{
             label: `Membros - ${r.sigla}`,
             data: r.data,
-            borderColor: '#00629B',
-            backgroundColor: 'rgba(0, 98, 155, 0.12)',
+            borderColor: r.status === 'inativo' ? '#d97706' : '#00629B',
+            backgroundColor: r.status === 'inativo' ? 'rgba(217, 119, 6, 0.12)' : 'rgba(0, 98, 155, 0.12)',
             borderWidth: 2.5,
             fill: true,
             spanGaps: true,
