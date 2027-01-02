@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Diretório de Contatos - IEEE Seção Nordeste Brasil</title>
+  <title>Portal IEEE Seção Nordeste Brasil</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
     .ieee-blue { background-color: #00629B; }
     .ieee-blue-text { color: #00629B; }
@@ -18,8 +19,8 @@
       <div class="flex items-center gap-4 text-center md:text-left">
         <img src="logo-ieee-ne.png" alt="Logo IEEE Seção Nordeste Brasil" onerror="this.style.display='none'" class="h-14 w-auto object-contain bg-white/10 p-1.5 rounded-lg">
         <div>
-          <h1 class="text-2xl font-bold tracking-tight">Diretório de Contatos - IEEE Seção Nordeste Brasil</h1>
-          <p class="text-blue-100 text-sm">Portal do Comitê de Atividades Estudantis (SAC), Lideranças e Tutoriais</p>
+          <h1 class="text-2xl font-bold tracking-tight">IEEE Seção Nordeste Brasil</h1>
+          <p class="text-blue-100 text-sm">Portal do Comitê de Atividades Estudantis (SAC), Ramos, Contatos e Tutoriais</p>
         </div>
       </div>
       <button id="copyEmailsBtn" onclick="copyFilteredEmails()" class="hidden bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
@@ -29,15 +30,18 @@
   </header>
 
   <!-- Menu Principal -->
-  <nav class="bg-white border-b border-slate-200 shadow-xs sticky top-0 z-10">
-    <div class="max-w-7xl mx-auto px-4 flex flex-wrap gap-2">
-      <button id="nav-home" onclick="switchSection('home')" class="px-5 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition">
+  <nav class="bg-white border-b border-slate-200 shadow-xs sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap gap-1 sm:gap-2">
+      <button id="nav-home" onclick="switchSection('home')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition">
         🏠 Início
       </button>
-      <button id="nav-contatos" onclick="switchSection('contatos')" class="px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+      <button id="nav-ramos" onclick="switchSection('ramos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        🎓 Ramos Estudantis
+      </button>
+      <button id="nav-contatos" onclick="switchSection('contatos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
         👥 Contatos
       </button>
-      <button id="nav-documentos" onclick="switchSection('documentos')" class="px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+      <button id="nav-documentos" onclick="switchSection('documentos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
         📚 Documentos & Tutoriais
       </button>
     </div>
@@ -54,7 +58,7 @@
 
     <!-- ==================== SEÇÃO: HOME ==================== -->
     <section id="section-home" class="hidden space-y-8">
-      
+
       <!-- Banner de Apresentação do SAC -->
       <div class="bg-gradient-to-r from-[#00629B] to-[#004f7d] text-white rounded-2xl p-8 md:p-10 shadow-md">
         <span class="inline-block bg-white/20 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
@@ -62,14 +66,14 @@
         </span>
         <h2 class="text-2xl md:text-3xl font-bold mb-3">Bem-vindo ao Portal da IEEE Seção Nordeste Brasil</h2>
         <p class="text-blue-100 max-w-3xl text-sm md:text-base leading-relaxed mb-6">
-          O <strong>Student Activities Committee (SAC)</strong> é responsável por apoiar, conectar e fortalecer os Ramos Estudantis, Capítulos Técnicos e Grupos de Afinidade em todo o Nordeste. Aqui você encontra os contatos oficiais das lideranças em exercício e manuais práticos para a gestão da sua unidade.
+          O <strong>Student Activities Committee (SAC)</strong> apoia, conecta e fortalece os Ramos Estudantis, Capítulos Técnicos e Grupos de Afinidade em todo o Nordeste. Aqui você encontra a história da Seção, os contatos oficiais das lideranças e manuais práticos para a gestão da sua unidade.
         </p>
         <div class="flex flex-wrap gap-3">
-          <button onclick="switchSection('contatos')" class="bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-5 py-2.5 rounded-lg text-sm shadow transition cursor-pointer">
-            Acessar Diretório de Contatos →
+          <button onclick="switchSection('ramos')" class="bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-5 py-2.5 rounded-lg text-sm shadow transition cursor-pointer">
+            Explorar Ramos Estudantis →
           </button>
-          <button onclick="switchSection('documentos')" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition cursor-pointer">
-            Ver Tutoriais em PDF
+          <button onclick="switchSection('contatos')" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-5 py-2.5 rounded-lg text-sm transition cursor-pointer">
+            Acessar Diretório de Contatos
           </button>
         </div>
       </div>
@@ -89,9 +93,9 @@
             <p class="text-xs text-slate-400 mt-1">capítulos & afinidade</p>
           </div>
           <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-            <p class="text-xs font-semibold text-slate-500 uppercase mb-1">Unidades Profissionais</p>
-            <p id="stat-profissionais" class="text-3xl font-extrabold text-[#00629B]">0</p>
-            <p class="text-xs text-slate-400 mt-1">WIE, YP, Life Members</p>
+            <p class="text-xs font-semibold text-slate-500 uppercase mb-1">Membros em 2026</p>
+            <p class="text-3xl font-extrabold text-[#00629B]">1.437</p>
+            <p class="text-xs text-slate-400 mt-1">recorde histórico</p>
           </div>
           <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
             <p class="text-xs font-semibold text-slate-500 uppercase mb-1">Tutoriais & Docs</p>
@@ -101,26 +105,25 @@
         </div>
       </div>
 
-      <!-- Quem Somos / Como o SAC apoia -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-2xl mb-2">🎓</div>
-          <h4 class="font-bold text-slate-800 mb-1">Suporte aos Ramos</h4>
-          <p class="text-sm text-slate-600">Orientação sobre abertura de ramos, atualização de diretorias no vTools Officer e boas práticas de gestão.</p>
+      <!-- Gráfico de Crescimento da Seção (2000–2026) -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <h3 class="text-lg font-bold text-slate-800">Crescimento da Seção Nordeste (2000–2026)</h3>
+            <p class="text-xs text-slate-500">Evolução histórica anual de membros por categoria</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="updateSectionChart('total')" id="btn-sec-total" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#00629B] text-white cursor-pointer transition">Total</button>
+            <button onclick="updateSectionChart('estudantes')" id="btn-sec-estudantes" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer transition">Estudantes (SM + GSM)</button>
+            <button onclick="updateSectionChart('senior')" id="btn-sec-senior" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer transition">Senior Members</button>
+          </div>
         </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-2xl mb-2">🤝</div>
-          <h4 class="font-bold text-slate-800 mb-1">Integração Regional</h4>
-          <p class="text-sm text-slate-600">Conexão entre estudantes, conselheiros (Counselors), tutores e profissionais da Seção Nordeste Brasil.</p>
-        </div>
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-2xl mb-2">🚀</div>
-          <h4 class="font-bold text-slate-800 mb-1">Capacitação & Ferramentas</h4>
-          <p class="text-sm text-slate-600">Tutoriais rápidos sobre membresia, vTools Events, vTools Voting, OU Analytics e solicitação de recursos.</p>
+        <div class="relative h-72 w-full">
+          <canvas id="sectionMembershipChart"></canvas>
         </div>
       </div>
 
-      <!-- Galeria de Fotos (suba foto-1.jpg, foto-2.jpg e foto-3.jpg no GitHub) -->
+      <!-- Galeria de Fotos -->
       <div>
         <h3 class="text-sm font-bold uppercase text-slate-500 tracking-wider mb-3">Galeria da Seção & Atividades</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -141,9 +144,50 @@
 
     </section>
 
+    <!-- ==================== SEÇÃO: RAMOS ESTUDANTIS ==================== -->
+    <section id="section-ramos" class="hidden space-y-6">
+
+      <!-- Sub-botões de Ramos Estudantis -->
+      <div class="flex flex-wrap gap-2">
+        <button id="subramo-mural" onclick="switchRamosTab('mural')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition">
+          🏛️ Mural de Ramos Ativos
+        </button>
+        <button id="subramo-timeline" onclick="switchRamosTab('timeline')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
+          ⏳ Linha do Tempo (1983–2025)
+        </button>
+        <button id="subramo-grafico" onclick="switchRamosTab('grafico')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
+          📈 Membresia dos Ramos (2000–2026)
+        </button>
+      </div>
+
+      <!-- Sub-aba: Mural de Ramos -->
+      <div id="ramos-tab-mural">
+        <div id="ramosCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Sub-aba: Linha do Tempo -->
+      <div id="ramos-tab-timeline" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-800 mb-1">Histórico de Criação dos Ramos Estudantis</h3>
+        <p class="text-xs text-slate-500 mb-6">Fundação cronológica dos Ramos da IEEE Seção Nordeste Brasil (1983–2025)</p>
+        <div id="timelineContainer" class="relative border-l-2 border-[#00629B]/30 ml-3 space-y-5 pl-6"></div>
+      </div>
+
+      <!-- Sub-aba: Gráfico de Membresia dos Ramos -->
+      <div id="ramos-tab-grafico" class="hidden bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-slate-800">Evolução Total da Membresia nos Ramos Estudantis</h3>
+          <p class="text-xs text-slate-500">Soma anual de membros vinculados aos Ramos da Seção (de 7 em 2000 até 881 em 2026)</p>
+        </div>
+        <div class="relative h-80 w-full">
+          <canvas id="branchesTotalChart"></canvas>
+        </div>
+      </div>
+
+    </section>
+
     <!-- ==================== SEÇÃO: CONTATOS (4 SUB-ABAS) ==================== -->
     <section id="section-contatos" class="hidden">
-      
+
       <!-- Sub-botões de Contatos -->
       <div class="flex flex-wrap gap-2 mb-5">
         <button id="sub-diretoria" onclick="switchContactTab('diretoria')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition">
@@ -192,8 +236,7 @@
 
     <!-- ==================== SEÇÃO: DOCUMENTOS ==================== -->
     <section id="section-documentos" class="hidden">
-      
-      <!-- Barra de Pesquisa e Filtro de Categoria -->
+
       <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
         <div class="md:col-span-3">
           <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Buscar Tutorial</label>
@@ -207,17 +250,46 @@
         </div>
       </div>
 
-      <!-- Grade de Cards -->
       <div id="docsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       <p id="docResultCount" class="mt-3 text-xs text-slate-500 text-right"></p>
     </section>
 
   </main>
 
+  <!-- Modal de Detalhes do Ramo (Mini-gráfico + Capítulos da Planilha) -->
+  <div id="ramoModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeRamoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">✕</button>
+      <div class="mb-4">
+        <span id="modalGeocode" class="inline-block bg-blue-50 text-[#00629B] text-xs font-bold px-2.5 py-0.5 rounded-md mb-2"></span>
+        <h3 id="modalRamoTitle" class="text-2xl font-bold text-slate-800"></h3>
+        <p id="modalRamoMeta" class="text-sm text-slate-500"></p>
+      </div>
+
+      <div class="mb-5">
+        <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Capítulos & Grupos de Afinidade Ativos (da Planilha)</h4>
+        <div id="modalChapters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="mb-5">
+        <h4 class="text-xs font-bold uppercase text-slate-500 mb-2">Evolução de Membresia do Ramo</h4>
+        <div class="relative h-56 w-full bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <canvas id="modalRamoChart"></canvas>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button id="modalGoContacts" class="bg-[#00629B] hover:bg-[#004f7d] text-white text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer transition">
+          Ver Diretoria nos Contatos →
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Rodapé -->
   <footer class="bg-white border-t border-slate-200 mt-12 py-5">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
-      <p>IEEE Seção Nordeste Brasil — Diretório Oficial de Lideranças</p>
+      <p>IEEE Seção Nordeste Brasil — Portal Oficial de Lideranças e Memória Institucional</p>
       <p>Desenvolvido por <span class="font-semibold text-[#00629B]">Gabriel Borges</span></p>
     </div>
   </footer>
@@ -226,10 +298,56 @@
     // COLE AQUI A URL DO SEU GOOGLE APPS SCRIPT (TERMINADA EM /exec)
     const API_URL = "https://script.google.com/macros/s/AKfycbxRFln1-V7rJBXWTKBmJMrGzZgmS7UMtrImZENc7cy02BrmYDrINUdyvzUAinzMJ9I/exec";
 
+    // ==================== DADOS HISTÓRICOS EMBUTIDOS (2000–2026) ====================
+    const years = [2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
+
+    const sectionStats = {
+      total:      [263,261,262,316,422,612,475,571,559,533,658,661,688,827,789,701,684,901,999,936,794,785,668,764,1074,1165,1437],
+      estudantes: [32,51,76,153,257,423,273,362,329,319,395,322,316,405,361,274,296,508,529,484,394,389,312,429,653,695,914],
+      senior:     [18,17,20,22,22,24,24,26,29,29,29,38,38,48,46,49,50,56,57,71,82,84,96,105,123,114,122]
+    };
+
+    const branchesTotalByYear = [7,18,24,86,258,531,294,304,242,167,239,202,218,294,261,208,230,412,407,470,633,376,347,392,659,720,881];
+
+    const ramosHistory = [
+      { code:"STB93051", sigla:"UFBA", nome:"Federal University of Bahia", ano:1983, ativo:true, data:[0,6,6,63,118,93,105,105,100,103,82,61,46,53,43,27,38,39,33,52,54,31,20,20,45,46,64] },
+      { code:"STB62081", sigla:"UFC", nome:"Federal University of Ceara", ano:2002, ativo:true, data:[null,null,18,19,10,4,10,2,2,1,11,7,14,17,24,22,16,12,6,16,15,23,29,27,89,81,100] },
+      { code:"STB63441", sigla:"FATEC-BA", nome:"Faculdade de Tecnologia e Ciencias-Bahia", ano:2004, ativo:false, data:[] },
+      { code:"STB63451", sigla:"UNIFACS", nome:"Universidad del Salvador (UNIFACS)", ano:2004, ativo:false, data:[] },
+      { code:"STB63461", sigla:"AREA 1", nome:"Faculdade de Ciencia E Tec-Area 1 Northeast", ano:2004, ativo:false, data:[] },
+      { code:"STB64641", sigla:"Ruy Barbosa", nome:"Faculdade Ruy Barbosa", ano:2005, ativo:false, data:[] },
+      { code:"STB64651", sigla:"IFBA-SSA", nome:"Instituto Federal da Bahia (Salvador)", ano:2005, ativo:true, data:[null,null,null,null,null,101,47,41,30,14,21,20,28,24,13,7,2,0,17,5,25,6,1,1,4,4,3] },
+      { code:"STB66301", sigla:"UFRN", nome:"Universidade Federal do Rio Grande do Norte", ano:2007, ativo:true, data:[null,null,null,null,null,null,null,0,2,12,13,22,22,21,19,8,10,31,37,55,40,21,17,38,69,112,193] },
+      { code:"STB04261", sigla:"IFPB-JPA", nome:"Inst Fed da Paraiba - João Pessoa", ano:2009, ativo:true, data:[null,null,null,null,null,null,null,null,null,10,33,24,40,40,18,15,6,13,22,18,28,2,6,12,22,23,11] },
+      { code:"STB05141", sigla:"UFCG", nome:"Universidade Federal de Campina Grande", ano:2009, ativo:true, data:[null,null,null,null,null,null,null,null,null,7,4,4,12,28,59,61,63,107,95,111,117,70,75,64,129,111,125] },
+      { code:"STB06891", sigla:"SENAI CIMATEC", nome:"Faculdade de Tecnologia Senai Cimatec", ano:2010, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,14,11,2,2,6,4,1,34,50,19,47,16,26,18,16,4,9] },
+      { code:"STB09421", sigla:"Fac. Nobre", nome:"Faculdade Nobre de Feira de Santana", ano:2011, ativo:false, data:[] },
+      { code:"STB11151", sigla:"UEFS", nome:"Universidade Estadual de Feira de Santana", ano:2012, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,18,16,7,2,0,6,17,7,15,12,19,20,16,12,15] },
+      { code:"STB13561", sigla:"IFPB-CG", nome:"Federal Institute of Paraiba - Campina Grande", ano:2013, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,19,13,8,14,26,8,11,16,5,65,19,21,17,17] },
+      { code:"STB13801", sigla:"UNIVASF", nome:"Universidade Federal do Vale do Sao Francisco", ano:2013, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,12,15,33,18,22,19,14,20,5,null,1,0,null,null] },
+      { code:"STB14711", sigla:"UFPB", nome:"Universidade Federal da Paraiba", ano:2013, ativo:true, data:[7,12,0,4,9,4,3,null,null,null,null,null,null,19,4,2,10,48,30,41,50,15,21,26,59,40,52] },
+      { code:"STB20150", sigla:"UFRB", nome:"Universidade Federal do Reconcavo da Bahia", ano:2016, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,23,16,3,1,1,4,12,27] },
+      { code:"STB10043", sigla:"UFAL", nome:"Universidade Federal de Alagoas", ano:2017, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,22,13,14,24,16,14,12,9,22,41] },
+      { code:"STB11416", sigla:"IFBA-PA", nome:"Instituto Federal da Bahia - Paulo Afonso", ano:2018, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,29,27,39,57,21,13,27,33,22,55] },
+      { code:"STB11448", sigla:"UFRPE", nome:"Universidade Federal Rural de Pernambuco", ano:2019, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,9,8,7,3,3,1,1,1] },
+      { code:"STB11449", sigla:"Jorge Amado", nome:"Faculdades Jorge Amado", ano:2019, ativo:false, data:[] },
+      { code:"STB99373", sigla:"UFERSA", nome:"Universidade Federal Rural do Semi-Arido", ano:2020, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,64,36,40,32,38,33,30] },
+      { code:"STB99374", sigla:"UFPE", nome:"Universidade Federal de Pernambuco", ano:2020, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,12,13,13,15,21,28,30] },
+      { code:"STB39666", sigla:"IFBA-VC", nome:"IFBA - Campus Vitoria da Conquista", ano:2021, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,34,25,19,39,21,9] },
+      { code:"STB99072", sigla:"UFC-Sobral", nome:"Universidade Federal do Ceara - Sobral", ano:2021, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,23,9,4,2,2,5] },
+      { code:"STB99100", sigla:"UFERSA-Caraúbas", nome:"UFERSA - Caraubas", ano:2021, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11,1,11,1,8,0] },
+      { code:"STB60020518", sigla:"UFS", nome:"Federal University of Sergipe", ano:2023, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,22,41,61,53] },
+      { code:"STB60060452", sigla:"UPE", nome:"University of Pernambuco", ano:2025, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,29,17] },
+      { code:"STB60229023", sigla:"IFRN", nome:"Federal Institute of Rio Grande do Norte", ano:2025, ativo:true, data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,31,24] }
+    ];
+
     let db = { diretoria: [], ramos: [], capitulos: [], profissionais: [], documentos: [] };
     let currentSection = 'home';
     let currentContactTab = 'diretoria';
     let currentFilteredData = [];
+    let sectionChartObj = null;
+    let branchesChartObj = null;
+    let modalChartObj = null;
 
     const cargosPorAba = {
       diretoria: ["Presidente", "Vice-presidente", "Secretário", "Tesoureiro", "Co-Tesoureiro", "SSAC", "SSR"],
@@ -243,11 +361,14 @@
         const res = await fetch(API_URL);
         db = await res.json();
         updateStats();
+        renderRamosMural();
+        renderTimeline();
         populateRamoFilter();
         populateCargoFilter();
         populateCategoriaFilter();
         document.getElementById('loading').classList.add('hidden');
         switchSection('home');
+        initSectionChart();
       } catch (err) {
         document.getElementById('loading').innerHTML = `<p class="text-red-600 font-semibold">Erro ao carregar dados. Verifique a URL da API e as permissões da planilha.</p>`;
       }
@@ -256,27 +377,209 @@
     function updateStats() {
       const ramosUnicos = new Set((db.ramos || []).map(r => (r.Ramo || '').trim()).filter(Boolean));
       const capitulosUnicos = new Set((db.capitulos || []).map(c => `${c.Ramo || ''}-${c.Capitulo || ''}`.trim()).filter(k => k !== '-'));
-      const profUnicos = new Set((db.profissionais || []).map(p => (p.Unidade || p.Capitulo || '').trim()).filter(Boolean));
       const totalDocs = (db.documentos || []).length;
 
-      document.getElementById('stat-ramos').innerText = ramosUnicos.size;
+      document.getElementById('stat-ramos').innerText = ramosUnicos.size || ramosHistory.filter(r => r.ativo).length;
       document.getElementById('stat-capitulos').innerText = capitulosUnicos.size;
-      document.getElementById('stat-profissionais').innerText = profUnicos.size;
       document.getElementById('stat-documentos').innerText = totalDocs;
+    }
+
+    function initSectionChart() {
+      const ctx = document.getElementById('sectionMembershipChart').getContext('2d');
+      sectionChartObj = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: years,
+          datasets: [{
+            label: 'Total de Membros',
+            data: sectionStats.total,
+            borderColor: '#00629B',
+            backgroundColor: 'rgba(0, 98, 155, 0.12)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.3,
+            pointRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: true, position: 'top' } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    function updateSectionChart(type) {
+      ['total', 'estudantes', 'senior'].forEach(t => {
+        const btn = document.getElementById(`btn-sec-${t}`);
+        btn.className = t === type
+          ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#00629B] text-white cursor-pointer transition"
+          : "px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer transition";
+      });
+
+      const config = {
+        total: { label: 'Total de Membros da Seção', data: sectionStats.total, color: '#00629B', bg: 'rgba(0, 98, 155, 0.12)' },
+        estudantes: { label: 'Estudantes (Student + Graduate Student)', data: sectionStats.estudantes, color: '#0284c7', bg: 'rgba(2, 132, 199, 0.12)' },
+        senior: { label: 'Senior Members', data: sectionStats.senior, color: '#0f766e', bg: 'rgba(15, 118, 110, 0.12)' }
+      }[type];
+
+      sectionChartObj.data.datasets[0].label = config.label;
+      sectionChartObj.data.datasets[0].data = config.data;
+      sectionChartObj.data.datasets[0].borderColor = config.color;
+      sectionChartObj.data.datasets[0].backgroundColor = config.bg;
+      sectionChartObj.update();
+    }
+
+    function initBranchesChart() {
+      if (branchesChartObj) return;
+      const ctx = document.getElementById('branchesTotalChart').getContext('2d');
+      branchesChartObj = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: years,
+          datasets: [{
+            label: 'Total de Membros em Ramos Estudantis',
+            data: branchesTotalByYear,
+            backgroundColor: '#00629B',
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    function renderRamosMural() {
+      const grid = document.getElementById('ramosCardsGrid');
+      const ativos = ramosHistory.filter(r => r.ativo);
+
+      grid.innerHTML = ativos.map(r => {
+        const lastVal = r.data.length ? r.data[r.data.length - 1] : null;
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <span class="text-xs font-bold bg-blue-50 text-[#00629B] px-2.5 py-0.5 rounded-md border border-blue-200">Desde ${r.ano}</span>
+                <span class="text-xs text-slate-400 font-mono">${r.code}</span>
+              </div>
+              <h4 class="font-bold text-slate-800 text-lg leading-tight">${r.sigla}</h4>
+              <p class="text-xs text-slate-500 mt-1 mb-4">${r.nome}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+              <div class="text-xs text-slate-600">
+                <span class="font-extrabold text-[#00629B] text-base">${lastVal ?? '-'}</span> membros (2026)
+              </div>
+              <button onclick="openRamoModal('${r.code}')" class="text-xs font-semibold text-[#00629B] hover:underline cursor-pointer">
+                Ver detalhes →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTimeline() {
+      const container = document.getElementById('timelineContainer');
+      container.innerHTML = ramosHistory.map(r => `
+        <div class="relative">
+          <div class="absolute -left-[31px] top-1 w-3.5 h-3.5 rounded-full border-2 border-white ${r.ativo ? 'bg-[#00629B]' : 'bg-slate-400'}"></div>
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-extrabold ${r.ativo ? 'text-[#00629B]' : 'text-slate-500'} mr-2">${r.ano}</span>
+              <span class="font-bold text-slate-800 text-sm">${r.sigla}</span>
+              <span class="text-slate-500 text-xs block sm:inline sm:ml-2">${r.nome}</span>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-[11px] font-mono text-slate-400">${r.code}</span>
+              ${r.ativo 
+                ? `<span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Ativo</span>`
+                : `<span class="text-[11px] font-semibold bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">Não existe mais</span>`
+              }
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openRamoModal(code) {
+      const r = ramosHistory.find(item => item.code === code);
+      if (!r) return;
+
+      document.getElementById('modalGeocode').innerText = r.code;
+      document.getElementById('modalRamoTitle').innerText = r.sigla;
+      document.getElementById('modalRamoMeta').innerText = `${r.nome} • Fundado em ${r.ano}`;
+
+      // Busca capítulos correspondentes na planilha
+      const capContainer = document.getElementById('modalChapters');
+      const caps = [...new Set(
+        (db.capitulos || [])
+          .filter(c => {
+            const name = (c.Ramo || '').toLowerCase();
+            return name.includes(r.sigla.toLowerCase()) || r.sigla.toLowerCase().includes(name);
+          })
+          .map(c => c.Capitulo)
+          .filter(Boolean)
+      )];
+
+      capContainer.innerHTML = caps.length
+        ? caps.map(c => formatCapituloBadge(c)).join('')
+        : `<span class="text-xs text-slate-400">Nenhum capítulo vinculado encontrado na planilha para "${r.sigla}".</span>`;
+
+      document.getElementById('modalGoContacts').onclick = () => {
+        closeRamoModal();
+        switchSection('contatos');
+        switchContactTab('capitulos');
+        document.getElementById('searchInput').value = r.sigla;
+        renderTable();
+      };
+
+      document.getElementById('ramoModal').classList.remove('hidden');
+
+      if (modalChartObj) modalChartObj.destroy();
+      const ctx = document.getElementById('modalRamoChart').getContext('2d');
+      modalChartObj = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: years,
+          datasets: [{
+            label: `Membros - ${r.sigla}`,
+            data: r.data,
+            borderColor: '#00629B',
+            backgroundColor: 'rgba(0, 98, 155, 0.12)',
+            borderWidth: 2.5,
+            fill: true,
+            spanGaps: true,
+            tension: 0.3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+    }
+
+    function closeRamoModal() {
+      document.getElementById('ramoModal').classList.add('hidden');
     }
 
     function switchSection(section) {
       currentSection = section;
 
-      ['home', 'contatos', 'documentos'].forEach(s => {
+      ['home', 'ramos', 'contatos', 'documentos'].forEach(s => {
         const secEl = document.getElementById(`section-${s}`);
         const navBtn = document.getElementById(`nav-${s}`);
         if (s === section) {
           secEl.classList.remove('hidden');
-          navBtn.className = "px-5 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition";
+          navBtn.className = "px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition";
         } else {
           secEl.classList.add('hidden');
-          navBtn.className = "px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition";
+          navBtn.className = "px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition";
         }
       });
 
@@ -288,9 +591,22 @@
         copyBtn.classList.add('hidden');
       }
 
-      if (section === 'documentos') {
-        renderDocs();
-      }
+      if (section === 'documentos') renderDocs();
+    }
+
+    function switchRamosTab(tab) {
+      ['mural', 'timeline', 'grafico'].forEach(t => {
+        const el = document.getElementById(`ramos-tab-${t}`);
+        const btn = document.getElementById(`subramo-${t}`);
+        if (t === tab) {
+          el.classList.remove('hidden');
+          btn.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition";
+        } else {
+          el.classList.add('hidden');
+          btn.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition";
+        }
+      });
+      if (tab === 'grafico') initBranchesChart();
     }
 
     function switchContactTab(tab) {
@@ -298,11 +614,9 @@
 
       ['diretoria', 'ramos', 'capitulos', 'profissionais'].forEach(t => {
         const btn = document.getElementById(`sub-${t}`);
-        if (t === tab) {
-          btn.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition";
-        } else {
-          btn.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition";
-        }
+        btn.className = t === tab
+          ? "px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition"
+          : "px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition";
       });
 
       const ramoContainer = document.getElementById('ramoFilterContainer');
@@ -313,8 +627,8 @@
         ramoContainer.classList.add('hidden');
         searchContainer.className = "md:col-span-3";
         document.getElementById('ramoFilter').value = "";
-        searchInput.placeholder = tab === 'diretoria' 
-          ? "Buscar por nome, cargo (SSAC, SSR, Presidente...), e-mail..." 
+        searchInput.placeholder = tab === 'diretoria'
+          ? "Buscar por nome, cargo (SSAC, SSR, Presidente...), e-mail..."
           : "Buscar por WIE, YP, Life Members, Capítulo, Nome...";
       } else {
         ramoContainer.classList.remove('hidden');
@@ -417,7 +731,7 @@
       });
 
       if (docs.length === 0) {
-        docsContainer.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-xl border border-slate-200 text-slate-500 text-sm">Nenhum documento encontrado. Adicione linhas na aba <strong>Documentos</strong> da sua planilha.</div>`;
+        docsContainer.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-xl border border-slate-200 text-slate-500 text-sm">Nenhum documento encontrado.</div>`;
       } else {
         docsContainer.innerHTML = docs.map(d => `
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between hover:shadow-md transition-shadow">
@@ -443,43 +757,31 @@
       const search = document.getElementById('searchInput').value.toLowerCase();
       const ramo = document.getElementById('ramoFilter').value;
       const cargo = document.getElementById('cargoFilter').value;
-      
+
       const thead = document.getElementById('tableHead');
       const tbody = document.getElementById('tableBody');
-      
+
       let data = db[currentContactTab] || [];
 
       currentFilteredData = data.filter(item => {
         const matchesRamo = !ramo || item.Ramo === ramo;
         const matchesCargo = !cargo || (item.Cargo && item.Cargo.toLowerCase() === cargo.toLowerCase());
-        const matchesSearch = !search || Object.values(item).some(val => 
+        const matchesSearch = !search || Object.values(item).some(val =>
           val.toString().toLowerCase().includes(search)
         );
         return matchesRamo && matchesCargo && matchesSearch;
       });
 
       if (currentContactTab === 'diretoria') {
-        thead.innerHTML = `<tr>
-          <th class="py-3 px-4">Cargo</th>
-          <th class="py-3 px-4">Nome</th>
-          <th class="py-3 px-4">E-mail</th>
-        </tr>`;
+        thead.innerHTML = `<tr><th class="py-3 px-4">Cargo</th><th class="py-3 px-4">Nome</th><th class="py-3 px-4">E-mail</th></tr>`;
         tbody.innerHTML = currentFilteredData.map(d => `
           <tr class="${getRowHighlight(d.Cargo)} transition-colors">
             <td class="py-3 px-4 whitespace-nowrap">${formatCargo(d.Cargo)}</td>
             <td class="py-3 px-4 font-medium ${d.Cargo?.toLowerCase() === 'presidente' ? 'font-bold text-slate-900' : ''}">${d.Nome || '-'}</td>
             <td class="py-3 px-4"><a href="mailto:${d.Email}" class="text-blue-600 hover:underline">${d.Email || '-'}</a></td>
           </tr>`).join('');
-      }
-      else if (currentContactTab === 'ramos') {
-        thead.innerHTML = `<tr>
-          <th class="py-3 px-4">Ramo</th>
-          <th class="py-3 px-4">GEOCODE</th>
-          <th class="py-3 px-4">E-mail do Ramo</th>
-          <th class="py-3 px-4">Cargo</th>
-          <th class="py-3 px-4">Nome</th>
-          <th class="py-3 px-4">E-mail Pessoal</th>
-        </tr>`;
+      } else if (currentContactTab === 'ramos') {
+        thead.innerHTML = `<tr><th class="py-3 px-4">Ramo</th><th class="py-3 px-4">GEOCODE</th><th class="py-3 px-4">E-mail do Ramo</th><th class="py-3 px-4">Cargo</th><th class="py-3 px-4">Nome</th><th class="py-3 px-4">E-mail Pessoal</th></tr>`;
         tbody.innerHTML = currentFilteredData.map(r => `
           <tr class="${getRowHighlight(r.Cargo)} transition-colors">
             <td class="py-3 px-4 font-bold text-[#00629B]">${r.Ramo || '-'}</td>
@@ -489,16 +791,8 @@
             <td class="py-3 px-4 font-medium ${r.Cargo?.toLowerCase() === 'presidente' ? 'font-bold text-slate-900' : ''}">${r.Nome || '-'}</td>
             <td class="py-3 px-4"><a href="mailto:${r.Email}" class="text-blue-600 hover:underline">${r.Email || '-'}</a></td>
           </tr>`).join('');
-      } 
-      else if (currentContactTab === 'capitulos') {
-        thead.innerHTML = `<tr>
-          <th class="py-3 px-4">Ramo</th>
-          <th class="py-3 px-4">Capítulo / Grupo de Afinidade</th>
-          <th class="py-3 px-4">E-mail Capítulo</th>
-          <th class="py-3 px-4">Cargo</th>
-          <th class="py-3 px-4">Nome</th>
-          <th class="py-3 px-4">E-mail Pessoal</th>
-        </tr>`;
+      } else if (currentContactTab === 'capitulos') {
+        thead.innerHTML = `<tr><th class="py-3 px-4">Ramo</th><th class="py-3 px-4">Capítulo / Grupo de Afinidade</th><th class="py-3 px-4">E-mail Capítulo</th><th class="py-3 px-4">Cargo</th><th class="py-3 px-4">Nome</th><th class="py-3 px-4">E-mail Pessoal</th></tr>`;
         tbody.innerHTML = currentFilteredData.map(c => `
           <tr class="${getRowHighlight(c.Cargo)} transition-colors">
             <td class="py-3 px-4 font-bold text-slate-700">${c.Ramo || '-'}</td>
@@ -508,14 +802,8 @@
             <td class="py-3 px-4 font-medium ${c.Cargo?.toLowerCase() === 'presidente' ? 'font-bold text-slate-900' : ''}">${c.Nome || '-'}</td>
             <td class="py-3 px-4"><a href="mailto:${c.Email}" class="text-blue-600 hover:underline">${c.Email || '-'}</a></td>
           </tr>`).join('');
-      } 
-      else if (currentContactTab === 'profissionais') {
-        thead.innerHTML = `<tr>
-          <th class="py-3 px-4">Capítulo / Grupo de Afinidade (WIE, YP, Life Members)</th>
-          <th class="py-3 px-4">Cargo</th>
-          <th class="py-3 px-4">Nome</th>
-          <th class="py-3 px-4">E-mail</th>
-        </tr>`;
+      } else if (currentContactTab === 'profissionais') {
+        thead.innerHTML = `<tr><th class="py-3 px-4">Capítulo / Grupo de Afinidade (WIE, YP, Life Members)</th><th class="py-3 px-4">Cargo</th><th class="py-3 px-4">Nome</th><th class="py-3 px-4">E-mail</th></tr>`;
         tbody.innerHTML = currentFilteredData.map(p => `
           <tr class="${getRowHighlight(p.Cargo)} transition-colors">
             <td class="py-3 px-4 whitespace-nowrap">${formatCapituloBadge(p.Unidade || p.Capitulo)}</td>
