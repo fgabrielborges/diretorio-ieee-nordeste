@@ -6,9 +6,13 @@
   <title>Plataforma do SAC — IEEE Seção Nordeste Brasil</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Leaflet CSS e JS para o Mapa do Nordeste -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     .ieee-blue { background-color: #00629B; }
     .ieee-blue-text { color: #00629B; }
+    #branchesMap { z-index: 1; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
@@ -23,8 +27,8 @@
           <p class="text-blue-100 text-sm">Comitê de Atividades Estudantis (SAC) • Ramos, Lideranças, Memória e Tutoriais</p>
         </div>
       </div>
-      <button id="copyEmailsBtn" onclick="copyFilteredEmails()" class="hidden bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition flex items-center gap-2 cursor-pointer shrink-0">
-        📋 Copiar E-mails Filtrados
+      <button id="copyEmailsBtn" onclick="copyFilteredEmails()" class="hidden bg-white text-[#00629B] hover:bg-blue-50 font-semibold px-4 py-2 rounded-lg shadow text-sm transition cursor-pointer shrink-0">
+        Copiar E-mails Filtrados
       </button>
     </div>
   </header>
@@ -32,26 +36,29 @@
   <!-- Menu Principal -->
   <nav class="bg-white border-b border-slate-200 shadow-xs sticky top-0 z-20">
     <div class="max-w-7xl mx-auto px-4 flex flex-wrap gap-1 sm:gap-2">
-      <button id="nav-home" onclick="switchSection('home')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition">
-        🏠 Início
+      <button id="nav-home" onclick="switchSection('home')" class="px-4 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition">
+        Início
       </button>
-      <button id="nav-ramos" onclick="switchSection('ramos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
-        🎓 Ramos Estudantis
+      <button id="nav-ramos" onclick="switchSection('ramos')" class="px-4 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        Ramos Estudantis
       </button>
-      <button id="nav-contatos" onclick="switchSection('contatos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
-        👥 Contatos
+      <button id="nav-contatos" onclick="switchSection('contatos')" class="px-4 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        Contatos
       </button>
-      <button id="nav-documentos" onclick="switchSection('documentos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
-        📚 Documentos & Tutoriais
+      <button id="nav-documentos" onclick="switchSection('documentos')" class="px-4 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        Documentos & Tutoriais
       </button>
-      <button id="nav-financiamentos" onclick="switchSection('financiamentos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
-        💰 Financiamentos
+      <button id="nav-financiamentos" onclick="switchSection('financiamentos')" class="px-4 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        Financiamentos
       </button>
-      <button id="nav-dei" onclick="switchSection('dei')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
-        🤝 DEI
+      <button id="nav-dei" onclick="switchSection('dei')" class="px-4 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        DEI
       </button>
-      <button id="nav-eventos" onclick="switchSection('eventos')" class="px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
-        📅 Eventos
+      <button id="nav-eventos" onclick="switchSection('eventos')" class="px-4 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        Eventos
+      </button>
+      <button id="nav-sac" onclick="switchSection('sac')" class="px-4 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition">
+        Equipe SAC 2027
       </button>
     </div>
   </nav>
@@ -85,6 +92,43 @@
             Acessar Diretório de Contatos
           </button>
         </div>
+      </div>
+
+      <!-- Acesso Rápido (Ferramentas Oficiais IEEE) -->
+      <div>
+        <h3 class="text-sm font-bold uppercase text-slate-500 tracking-wider mb-3">Acesso Rápido</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="https://events.vtools.ieee.org/" target="_blank" rel="noopener noreferrer" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-[#00629B] hover:shadow-md transition flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm">vTools Events</p>
+              <p class="text-xs text-slate-500">Registro e divulgação de eventos</p>
+            </div>
+            <span class="text-[#00629B] font-bold text-sm shrink-0">↗</span>
+          </a>
+          <a href="https://officers.vtools.ieee.org/" target="_blank" rel="noopener noreferrer" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-[#00629B] hover:shadow-md transition flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm">vTools Officer Reporting</p>
+              <p class="text-xs text-slate-500">Atualização oficial de diretorias</p>
+            </div>
+            <span class="text-[#00629B] font-bold text-sm shrink-0">↗</span>
+          </a>
+          <a href="https://www.ieee.org/ouanalytics" target="_blank" rel="noopener noreferrer" class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-[#00629B] hover:shadow-md transition flex items-center justify-between gap-3">
+            <div>
+              <p class="font-bold text-slate-800 text-sm">OU Analytics</p>
+              <p class="text-xs text-slate-500">Relatórios e métricas de membresia</p>
+            </div>
+            <span class="text-[#00629B] font-bold text-sm shrink-0">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mapa dos Ramos Estudantis no Nordeste -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="mb-4">
+          <h3 class="text-lg font-bold text-slate-800">Ramos Estudantis na Seção Nordeste Brasil</h3>
+          <p class="text-xs text-slate-500">Distribuição geográfica das unidades estudantis na região. Clique em um marcador para ver os detalhes do ramo.</p>
+        </div>
+        <div id="branchesMap" class="h-96 w-full rounded-xl border border-slate-200 overflow-hidden"></div>
       </div>
 
       <!-- Cards de Indicadores Automáticos -->
@@ -157,16 +201,25 @@
     <section id="section-ramos" class="hidden space-y-6">
 
       <!-- Sub-botões de Ramos Estudantis -->
-      <div class="flex flex-wrap gap-2">
-        <button id="subramo-mural" onclick="switchRamosTab('mural')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition">
-          🏛️ Mural de Ramos Ativos
-        </button>
-        <button id="subramo-timeline" onclick="switchRamosTab('timeline')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
-          ⏳ Linha do Tempo (1983–2025)
-        </button>
-        <button id="subramo-grafico" onclick="switchRamosTab('grafico')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
-          📈 Membresia dos Ramos (2000–2026)
-        </button>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2">
+          <button id="subramo-mural" onclick="switchRamosTab('mural')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition">
+            Mural de Ramos
+          </button>
+          <button id="subramo-timeline" onclick="switchRamosTab('timeline')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
+            Linha do Tempo (1983–2025)
+          </button>
+          <button id="subramo-grafico" onclick="switchRamosTab('grafico')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition">
+            Membresia dos Ramos (2000–2026)
+          </button>
+        </div>
+
+        <!-- Filtro de Status do Mural -->
+        <div id="ramosStatusFilterBar" class="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-200">
+          <button id="filter-status-todos" onclick="setRamoStatusFilter('todos')" class="px-3 py-1 rounded-md text-xs font-semibold bg-[#00629B] text-white cursor-pointer transition">Todos</button>
+          <button id="filter-status-ativo" onclick="setRamoStatusFilter('ativo')" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer transition">Ativos</button>
+          <button id="filter-status-inativo" onclick="setRamoStatusFilter('inativo')" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer transition">Inativos</button>
+        </div>
       </div>
 
       <!-- Sub-aba: Mural de Ramos -->
@@ -244,9 +297,39 @@
     </section>
 
     <!-- ==================== SEÇÃO: DOCUMENTOS ==================== -->
-    <section id="section-documentos" class="hidden">
+    <section id="section-documentos" class="hidden space-y-6">
 
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
+      <!-- Destaques Fixos: Boas-Vindas e Identidade Visual -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-gradient-to-r from-[#00629B] to-[#004f7d] text-white rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block bg-white/20 text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">Primeiros Passos</span>
+            <h3 class="text-lg font-bold mb-1">Kit de Boas-Vindas para Ramos</h3>
+            <p class="text-blue-100 text-xs sm:text-sm leading-relaxed">
+              Pasta oficial no Google Drive com orientações iniciais e materiais essenciais para diretorias que estão começando a gestão.
+            </p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1ckFoOn3lwnci91TWOYq-EwvPkx_IkJHQ?usp=drive_link" target="_blank" rel="noopener noreferrer" class="inline-block text-center bg-white text-[#00629B] hover:bg-blue-50 font-semibold py-2 px-4 rounded-lg text-sm transition w-fit">
+            Acessar Pasta de Boas-Vindas ↗
+          </a>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between gap-4">
+          <div>
+            <span class="inline-block bg-blue-50 text-[#00629B] border border-blue-200 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-2">Identidade Visual</span>
+            <h3 class="text-lg font-bold text-slate-800 mb-1">Logos Oficiais da Seção</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+              Acesse a pasta oficial com as logomarcas atualizadas da IEEE Seção Nordeste Brasil em alta resolução para materiais e eventos.
+            </p>
+          </div>
+          <a href="https://drive.google.com/drive/folders/1aYP1Q46wRlT198zTLnJuKYmJ6lSuGs4f?usp=sharing" target="_blank" rel="noopener noreferrer" class="inline-block text-center bg-[#00629B] hover:bg-[#004f7d] text-white font-semibold py-2 px-4 rounded-lg text-sm transition w-fit">
+            Acessar Logos da Seção ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Busca e Filtro de Tutoriais -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 bg-white p-4 rounded-xl shadow-sm border border-slate-200">
         <div class="md:col-span-3">
           <label class="block text-xs font-semibold text-slate-500 uppercase mb-1">Buscar Tutorial</label>
           <input type="text" id="docSearchInput" onkeyup="renderDocs()" placeholder="Buscar tutorial (ex: vTools, Membresia, OU Analytics, brindes...)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:border-[#00629B]">
@@ -300,7 +383,6 @@
           <div>
             <div class="flex items-start justify-between gap-2 mb-3">
               <span class="inline-block bg-purple-50 text-purple-800 border border-purple-200 text-xs font-bold px-2.5 py-1 rounded-md">Manual Oficial</span>
-              <span class="text-slate-400 text-lg" title="Documento PDF">📘</span>
             </div>
             <h3 class="font-bold text-slate-800 text-base mb-2">Manual de DEI da Seção Nordeste Brasil</h3>
             <p class="text-slate-600 text-sm mb-4">Guia prático com diretrizes, boas práticas e ações de inclusão para diretorias e membros dos Ramos Estudantis.</p>
@@ -316,7 +398,7 @@
     <section id="section-eventos" class="hidden space-y-6">
       <div class="flex flex-wrap gap-2">
         <button id="subevento-rsr" onclick="switchEventosTab('rsr')" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#00629B] text-white shadow-xs cursor-pointer transition">
-          🎯 RSR — Reunião de Seção e Ramos
+          RSR — Reunião Seccional de Ramos Estudantis
         </button>
       </div>
 
@@ -328,7 +410,7 @@
           <h2 class="text-2xl font-bold text-slate-800 mb-3">O que é a RSR?</h2>
           <p class="text-slate-600 text-sm md:text-base leading-relaxed max-w-3xl">
             <!-- EDITE ESTE TEXTO QUANDO QUISER -->
-            Escreva aqui a apresentação sobre a RSR (Reunião de Seção e Ramos), sua origem no Domingo de Ramos, importância para a integração dos Ramos Estudantis da Seção Nordeste Brasil, capacitação de lideranças e troca de experiências entre capítulos.
+            A <strong>RSR (Reunião Seccional de Ramos Estudantis)</strong> é o principal encontro estudantil da IEEE Seção Nordeste Brasil. Com origem no tradicional Domingo de Ramos, o evento reúne lideranças e membros de toda a região para capacitação, integração, troca de experiências entre capítulos e fortalecimento do movimento estudantil do IEEE.
           </p>
         </div>
 
@@ -340,12 +422,27 @@
       </div>
     </section>
 
+    <!-- ==================== SEÇÃO: EQUIPE SAC 2027 ==================== -->
+    <section id="section-sac" class="hidden space-y-6">
+      <div class="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 shadow-sm">
+        <span class="inline-block bg-blue-50 text-[#00629B] border border-blue-200 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+          Gestão 2027
+        </span>
+        <h2 class="text-2xl font-bold text-slate-800 mb-2">Equipe do SAC — Seção Nordeste Brasil</h2>
+        <p class="text-slate-600 text-sm md:text-base max-w-3xl">
+          Conheça os voluntários que compõem o Comitê de Atividades Estudantis (SAC) da IEEE Seção Nordeste Brasil em 2027.
+        </p>
+      </div>
+
+      <div id="sacTeamGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+    </section>
+
   </main>
 
   <!-- Modal de Detalhes do Ramo (Mini-gráfico + Capítulos da Planilha) -->
   <div id="ramoModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-      <button onclick="closeRamoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">✕</button>
+      <button onclick="closeRamoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl font-bold cursor-pointer">×</button>
       <div class="mb-4">
         <span id="modalGeocode" class="inline-block bg-blue-50 text-[#00629B] text-xs font-bold px-2.5 py-0.5 rounded-md mb-2"></span>
         <h3 id="modalRamoTitle" class="text-2xl font-bold text-slate-800"></h3>
@@ -395,60 +492,77 @@
     const branchesTotalByYear = [7,18,24,86,258,531,294,304,242,167,239,202,218,294,261,208,230,412,407,470,633,376,347,392,659,720,881];
 
     const ramosHistory = [
-      { code:"STB93051", sigla:"UFBA", nome:"Federal University of Bahia", ano:1983, status:"ativo", data:[0,6,6,63,118,93,105,105,100,103,82,61,46,53,43,27,38,39,33,52,54,31,20,20,45,46,64] },
-      { code:"STB62081", sigla:"UFC", nome:"Federal University of Ceara", ano:2002, status:"ativo", data:[null,null,18,19,10,4,10,2,2,1,11,7,14,17,24,22,16,12,6,16,15,23,29,27,89,81,100] },
+      { code:"STB93051", sigla:"UFBA", nome:"Federal University of Bahia", ano:1983, status:"ativo", lat:-13.0011, lng:-38.5094, cidade:"Salvador - BA", data:[0,6,6,63,118,93,105,105,100,103,82,61,46,53,43,27,38,39,33,52,54,31,20,20,45,46,64] },
+      { code:"STB62081", sigla:"UFC", nome:"Federal University of Ceara", ano:2002, status:"ativo", lat:-3.7456, lng:-38.5744, cidade:"Fortaleza - CE", data:[null,null,18,19,10,4,10,2,2,1,11,7,14,17,24,22,16,12,6,16,15,23,29,27,89,81,100] },
       { code:"STB63441", sigla:"FATEC-BA", nome:"Faculdade de Tecnologia e Ciencias-Bahia", ano:2004, status:"extinto", data:[] },
-      { code:"STB63451", sigla:"UNIFACS", nome:"Universidad del Salvador (UNIFACS)", ano:2004, status:"inativo", data:[] },
+      { code:"STB63451", sigla:"UNIFACS", nome:"Universidad del Salvador (UNIFACS)", ano:2004, status:"inativo", lat:-12.9806, lng:-38.4581, cidade:"Salvador - BA", data:[] },
       { code:"STB63461", sigla:"AREA 1", nome:"Faculdade de Ciencia E Tec-Area 1 Northeast", ano:2004, status:"extinto", data:[] },
       { code:"STB64641", sigla:"Ruy Barbosa", nome:"Faculdade Ruy Barbosa", ano:2005, status:"extinto", data:[] },
-      { code:"STB64651", sigla:"IFBA-SSA", nome:"Instituto Federal da Bahia (Salvador)", ano:2005, status:"inativo", data:[null,null,null,null,null,101,47,41,30,14,21,20,28,24,13,7,2,0,17,5,25,6,1,1,4,4,3] },
-      { code:"STB66301", sigla:"UFRN", nome:"Universidade Federal do Rio Grande do Norte", ano:2007, status:"ativo", data:[null,null,null,null,null,null,null,0,2,12,13,22,22,21,19,8,10,31,37,55,40,21,17,38,69,112,193] },
-      { code:"STB04261", sigla:"IFPB-JPA", nome:"Inst Fed da Paraiba - João Pessoa", ano:2009, status:"ativo", data:[null,null,null,null,null,null,null,null,null,10,33,24,40,40,18,15,6,13,22,18,28,2,6,12,22,23,11] },
-      { code:"STB05141", sigla:"UFCG", nome:"Universidade Federal de Campina Grande", ano:2009, status:"ativo", data:[null,null,null,null,null,null,null,null,null,7,4,4,12,28,59,61,63,107,95,111,117,70,75,64,129,111,125] },
-      { code:"STB06891", sigla:"SENAI CIMATEC", nome:"Faculdade de Tecnologia Senai Cimatec", ano:2010, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,14,11,2,2,6,4,1,34,50,19,47,16,26,18,16,4,9] },
+      { code:"STB64651", sigla:"IFBA-SSA", nome:"Instituto Federal da Bahia (Salvador)", ano:2005, status:"inativo", lat:-12.9630, lng:-38.5008, cidade:"Salvador - BA", data:[null,null,null,null,null,101,47,41,30,14,21,20,28,24,13,7,2,0,17,5,25,6,1,1,4,4,3] },
+      { code:"STB66301", sigla:"UFRN", nome:"Universidade Federal do Rio Grande do Norte", ano:2007, status:"ativo", lat:-5.8404, lng:-35.2007, cidade:"Natal - RN", data:[null,null,null,null,null,null,null,0,2,12,13,22,22,21,19,8,10,31,37,55,40,21,17,38,69,112,193] },
+      { code:"STB04261", sigla:"IFPB-JPA", nome:"Inst Fed da Paraiba - João Pessoa", ano:2009, status:"ativo", lat:-7.1353, lng:-34.8736, cidade:"João Pessoa - PB", data:[null,null,null,null,null,null,null,null,null,10,33,24,40,40,18,15,6,13,22,18,28,2,6,12,22,23,11] },
+      { code:"STB05141", sigla:"UFCG", nome:"Universidade Federal de Campina Grande", ano:2009, status:"ativo", lat:-7.2136, lng:-35.9081, cidade:"Campina Grande - PB", data:[null,null,null,null,null,null,null,null,null,7,4,4,12,28,59,61,63,107,95,111,117,70,75,64,129,111,125] },
+      { code:"STB06891", sigla:"SENAI CIMATEC", nome:"Faculdade de Tecnologia Senai Cimatec", ano:2010, status:"inativo", lat:-12.9383, lng:-38.3872, cidade:"Salvador - BA", data:[null,null,null,null,null,null,null,null,null,null,14,11,2,2,6,4,1,34,50,19,47,16,26,18,16,4,9] },
       { code:"STB09421", sigla:"Fac. Nobre", nome:"Faculdade Nobre de Feira de Santana", ano:2011, status:"extinto", data:[] },
-      { code:"STB11151", sigla:"UEFS", nome:"Universidade Estadual de Feira de Santana", ano:2012, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,18,16,7,2,0,6,17,7,15,12,19,20,16,12,15] },
-      { code:"STB13561", sigla:"IFPB-CG", nome:"Federal Institute of Paraiba - Campina Grande", ano:2013, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,19,13,8,14,26,8,11,16,5,65,19,21,17,17] },
-      { code:"STB13801", sigla:"UNIVASF", nome:"Universidade Federal do Vale do Sao Francisco", ano:2013, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,12,15,33,18,22,19,14,20,5,null,1,0,null,null] },
-      { code:"STB14711", sigla:"UFPB", nome:"Universidade Federal da Paraiba", ano:2013, status:"ativo", data:[7,12,0,4,9,4,3,null,null,null,null,null,null,19,4,2,10,48,30,41,50,15,21,26,59,40,52] },
-      { code:"STB20150", sigla:"UFRB", nome:"Universidade Federal do Reconcavo da Bahia", ano:2016, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,23,16,3,1,1,4,12,27] },
-      { code:"STB10043", sigla:"UFAL", nome:"Universidade Federal de Alagoas", ano:2017, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,22,13,14,24,16,14,12,9,22,41] },
-      { code:"STB11416", sigla:"IFBA-PA", nome:"Instituto Federal da Bahia - Paulo Afonso", ano:2018, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,29,27,39,57,21,13,27,33,22,55] },
-      { code:"STB11448", sigla:"UFRPE", nome:"Universidade Federal Rural de Pernambuco", ano:2019, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,9,8,7,3,3,1,1,1] },
+      { code:"STB11151", sigla:"UEFS", nome:"Universidade Estadual de Feira de Santana", ano:2012, status:"ativo", lat:-12.2010, lng:-38.9722, cidade:"Feira de Santana - BA", data:[null,null,null,null,null,null,null,null,null,null,null,null,18,16,7,2,0,6,17,7,15,12,19,20,16,12,15] },
+      { code:"STB13561", sigla:"IFPB-CG", nome:"Federal Institute of Paraiba - Campina Grande", ano:2013, status:"ativo", lat:-7.2422, lng:-35.9182, cidade:"Campina Grande - PB", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,19,13,8,14,26,8,11,16,5,65,19,21,17,17] },
+      { code:"STB13801", sigla:"UNIVASF", nome:"Universidade Federal do Vale do Sao Francisco", ano:2013, status:"inativo", lat:-9.4126, lng:-40.5173, cidade:"Juazeiro - BA / Petrolina - PE", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,12,15,33,18,22,19,14,20,5,null,1,0,null,null] },
+      { code:"STB14711", sigla:"UFPB", nome:"Universidade Federal da Paraiba", ano:2013, status:"ativo", lat:-7.1399, lng:-34.8453, cidade:"João Pessoa - PB", data:[7,12,0,4,9,4,3,null,null,null,null,null,null,19,4,2,10,48,30,41,50,15,21,26,59,40,52] },
+      { code:"STB20150", sigla:"UFRB", nome:"Universidade Federal do Reconcavo da Bahia", ano:2016, status:"ativo", lat:-12.6562, lng:-39.0882, cidade:"Cruz das Almas - BA", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,23,16,3,1,1,4,12,27] },
+      { code:"STB10043", sigla:"UFAL", nome:"Universidade Federal de Alagoas", ano:2017, status:"ativo", lat:-9.5553, lng:-35.7746, cidade:"Maceió - AL", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,22,13,14,24,16,14,12,9,22,41] },
+      { code:"STB11416", sigla:"IFBA-PA", nome:"Instituto Federal da Bahia - Paulo Afonso", ano:2018, status:"ativo", lat:-9.4067, lng:-38.2219, cidade:"Paulo Afonso - BA", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,17,29,27,39,57,21,13,27,33,22,55] },
+      { code:"STB11448", sigla:"UFRPE", nome:"Universidade Federal Rural de Pernambuco", ano:2019, status:"inativo", lat:-8.0176, lng:-34.9491, cidade:"Recife - PE", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,9,8,7,3,3,1,1,1] },
       { code:"STB11449", sigla:"Jorge Amado", nome:"Faculdades Jorge Amado", ano:2019, status:"extinto", data:[] },
-      { code:"STB99373", sigla:"UFERSA", nome:"Universidade Federal Rural do Semi-Arido", ano:2020, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,64,36,40,32,38,33,30] },
-      { code:"STB99374", sigla:"UFPE", nome:"Universidade Federal de Pernambuco", ano:2020, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,12,13,13,15,21,28,30] },
-      { code:"STB39666", sigla:"IFBA-VC", nome:"IFBA - Campus Vitoria da Conquista", ano:2021, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,34,25,19,39,21,9] },
-      { code:"STB99072", sigla:"UFC-Sobral", nome:"Universidade Federal do Ceara - Sobral", ano:2021, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,23,9,4,2,2,5] },
-      { code:"STB99100", sigla:"UFERSA-Caraúbas", nome:"UFERSA - Caraubas", ano:2021, status:"inativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11,1,11,1,8,0] },
-      { code:"STB60020518", sigla:"UFS", nome:"Federal University of Sergipe", ano:2023, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,22,41,61,53] },
-      { code:"STB60060452", sigla:"UPE", nome:"University of Pernambuco", ano:2025, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,29,17] },
-      { code:"STB60229023", sigla:"IFRN", nome:"Federal Institute of Rio Grande do Norte", ano:2025, status:"ativo", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,31,24] }
+      { code:"STB99373", sigla:"UFERSA", nome:"Universidade Federal Rural do Semi-Arido", ano:2020, status:"ativo", lat:-5.2039, lng:-37.3264, cidade:"Mossoró - RN", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,64,36,40,32,38,33,30] },
+      { code:"STB99374", sigla:"UFPE", nome:"Universidade Federal de Pernambuco", ano:2020, status:"ativo", lat:-8.0522, lng:-34.9498, cidade:"Recife - PE", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,12,13,13,15,21,28,30] },
+      { code:"STB39666", sigla:"IFBA-VC", nome:"IFBA - Campus Vitoria da Conquista", ano:2021, status:"ativo", lat:-14.8777, lng:-40.8442, cidade:"Vitória da Conquista - BA", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,34,25,19,39,21,9] },
+      { code:"STB99072", sigla:"UFC-Sobral", nome:"Universidade Federal do Ceara - Sobral", ano:2021, status:"inativo", lat:-3.6816, lng:-40.3511, cidade:"Sobral - CE", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,23,9,4,2,2,5] },
+      { code:"STB99100", sigla:"UFERSA-Caraúbas", nome:"UFERSA - Caraubas", ano:2021, status:"inativo", lat:-5.7889, lng:-37.5564, cidade:"Caraúbas - RN", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,11,1,11,1,8,0] },
+      { code:"STB60020518", sigla:"UFS", nome:"Federal University of Sergipe", ano:2023, status:"ativo", lat:-10.9261, lng:-37.1011, cidade:"São Cristóvão - SE", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,22,41,61,53] },
+      { code:"STB60060452", sigla:"UPE", nome:"University of Pernambuco", ano:2025, status:"ativo", lat:-8.0598, lng:-34.9022, cidade:"Recife - PE", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,29,17] },
+      { code:"STB60229023", sigla:"IFRN", nome:"Federal Institute of Rio Grande do Norte", ano:2025, status:"ativo", lat:-5.8117, lng:-35.2039, cidade:"Natal - RN", data:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,31,24] }
     ];
 
     const rsrHistory = [
-      { ano: "2005", local: "Bahia", desc: "Primeiro Domingo de Ramos na Bahia (precursor da RSR)", status: "passado" },
-      { ano: "2013", local: "Salvador - BA", desc: "Domingo de Ramos em Salvador", status: "passado" },
-      { ano: "2015", local: "Juazeiro - BA", desc: "Domingo de Ramos em Juazeiro - Bahia", status: "passado" },
-      { ano: "2016", local: "Campina Grande - PB", desc: "RSR (nome atual) em Campina Grande realizada pelos Ramos UFCG e IFPB CG", status: "passado" },
-      { ano: "2017", local: "Salvador - BA", desc: "RSR na UNIFACS e UFBA em Salvador", status: "passado" },
-      { ano: "2019", local: "Natal - RN", desc: "RSR em Natal pelo ramo UFRN", status: "passado" },
-      { ano: "2020", local: "Online", desc: "Edição Online organizada pelo ramo UFRB", status: "online" },
+      { ano: "2005", local: "Bahia", desc: "Primeiro Domingo de Ramos, evento precursor da RSR", status: "passado" },
+      { ano: "2013", local: "Salvador - BA", desc: "Domingo de Ramos em Salvador, Bahia", status: "passado" },
+      { ano: "2015", local: "Juazeiro - BA", desc: "Domingo de Ramos em Juazeiro, Bahia", status: "passado" },
+      { ano: "2016", local: "Campina Grande - PB", desc: "Primeira Reunião Seccional de Ramos. Organizada pelos Ramos UFCG e IFPB CG em Campina Grande, PB", status: "passado" },
+      { ano: "2017", local: "Salvador - BA", desc: "RSR organizada pelos Ramos UFBA e UNIFACS em Salvador, Bahia", status: "passado" },
+      { ano: "2019", local: "Natal - RN", desc: "RSR organizada pelo Ramo UFRN em Natal, RN", status: "passado" },
+      { ano: "2020", local: "Online", desc: "RSR organizada pelo Ramo UFRB de forma online", status: "online" },
       { ano: "2021", local: "Online", desc: "Edição Online", status: "online" },
       { ano: "2022", local: "Online", desc: "Edição Online", status: "online" },
-      { ano: "2023", local: "Campina Grande - PB", desc: "RSR em Campina Grande pelo ramo UFCG", status: "passado" },
-      { ano: "2025", local: "Fortaleza - CE", desc: "RSR em Fortaleza pelo ramo UFC", status: "passado" },
-      { ano: "2026", local: "Salvador - BA", desc: "RSR em Salvador pelo ramo UFBA", status: "passado" },
-      { ano: "2027", local: "A definir", desc: "?", status: "futuro" }
+      { ano: "2023", local: "Campina Grande - PB", desc: "RSR organizada pelo Ramo UFCG em Campina Grande, PB", status: "passado" },
+      { ano: "2025", local: "Fortaleza - CE", desc: "RSR organizada pelo Ramo UFC em Fortaleza, CE", status: "passado" },
+      { ano: "2026", local: "Salvador - BA", desc: "RSR & RSYP organizada pelo Ramo UFBA em Salvador, Bahia", status: "passado" },
+      { ano: "2027", local: "A definir", desc: "A Definir", status: "futuro" }
+    ];
+
+    const sacTeam2027 = [
+      { nome: "Vitória Régia", ramo: "UFC", cargo: "SSAC", email: "vitoria.regia@ieee.org", foto: "vitoria" },
+      { nome: "Gabriel Borges", ramo: "UFRN", cargo: "SSR", email: "gabriel.borges@ieee.org", foto: "gabriel" },
+      { nome: "Victor Gomes", ramo: "UFCG", cargo: "Secretariat Coordinator", email: "victor.borge@ieee.org", foto: "victor" },
+      { nome: "Anna Carollyne", ramo: "UFCG", cargo: "Section Student Chapter Representative", email: "anna.carollyne.lima@ee.ufcg.edu.br", foto: "anna" },
+      { nome: "Sanderly", ramo: "UFC", cargo: "Section Student Affinity Group Representative", email: "sanderlyteles@ieee.org", foto: "sanderly" },
+      { nome: "Ana Julia", ramo: "IFBA", cargo: "Digital Marketing Coordinator", email: "amarques@ieee.org", foto: "anajulia" },
+      { nome: "Thaisy", ramo: "UFRB", cargo: "Projects Coordinator", email: "thaisy2204@hotmail.com", foto: "thaisy" },
+      { nome: "Lunna Maria", ramo: "UFCG", cargo: "Awards Coordinator", email: "lunna.pimentel@ee.ufcg.edu.br", foto: "lunna" },
+      { nome: "Alexandre Kennedy", ramo: "UFRN", cargo: "Membership Development Coordinator", email: "alexandre1212kennedy@gmail.com", foto: "alexandre" },
+      { nome: "Gabriel Jatobá", ramo: "UFAL", cargo: "Projects Member", email: "gfj@ic.ufal.br", foto: "jatoba" },
+      { nome: "Gustavo Lavor", ramo: "UFC", cargo: "Projects Member", email: "gustavorlavor@gmail.com", foto: "lavor" },
+      { nome: "Raissa Cavalcante", ramo: "IFBA", cargo: "Digital Marketing Member", email: "cavalcante.raissa0112@gmail.com", foto: "raissa" }
     ];
 
     let db = { diretoria: [], ramos: [], capitulos: [], profissionais: [], documentos: [], financiamentos: [] };
     let currentSection = 'home';
     let currentContactTab = 'diretoria';
+    let currentRamoStatusFilter = 'todos';
     let currentFilteredData = [];
     let sectionChartObj = null;
     let branchesChartObj = null;
     let modalChartObj = null;
+    let branchesMapObj = null;
 
     const cargosPorAba = {
       diretoria: ["Presidente", "Vice-presidente", "Secretário", "Tesoureiro", "Co-Tesoureiro", "SSAC", "SSR"],
@@ -475,6 +589,12 @@
       return `<span class="text-[11px] font-semibold bg-slate-200 text-slate-600 px-2 py-0.5 rounded-full">Não existe mais</span>`;
     }
 
+    function getInitials(name) {
+      const parts = (name || '').trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
     async function fetchData() {
       try {
         const res = await fetch(API_URL);
@@ -483,6 +603,7 @@
         renderRamosMural();
         renderTimeline();
         renderRsrTimeline();
+        renderSacTeam();
         populateRamoFilter();
         populateCargoFilter();
         populateCategoriaFilter();
@@ -490,9 +611,46 @@
         document.getElementById('loading').classList.add('hidden');
         switchSection('home');
         initSectionChart();
+        initBranchesMap();
       } catch (err) {
         document.getElementById('loading').innerHTML = `<p class="text-red-600 font-semibold">Erro ao carregar dados. Verifique a URL da API e as permissões da planilha.</p>`;
       }
+    }
+
+    function initBranchesMap() {
+      if (branchesMapObj) {
+        setTimeout(() => branchesMapObj.invalidateSize(), 150);
+        return;
+      }
+      branchesMapObj = L.map('branchesMap').setView([-9.2, -37.8], 5);
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(branchesMapObj);
+
+      // Exibe todos os ramos com coordenadas sem distinguir status
+      ramosHistory
+        .filter(r => typeof r.lat === 'number' && typeof r.lng === 'number')
+        .forEach(r => {
+          const marker = L.circleMarker([r.lat, r.lng], {
+            radius: 7,
+            fillColor: '#00629B',
+            color: '#ffffff',
+            weight: 2,
+            opacity: 1,
+            fillOpacity: 0.9
+          }).addTo(branchesMapObj);
+
+          marker.bindPopup(`
+            <div style="font-family: sans-serif; min-width: 160px;">
+              <strong style="color:#00629B; font-size:14px;">${r.sigla}</strong><br>
+              <span style="font-size:12px; color:#334155;">${r.nome}</span><br>
+              <span style="font-size:11px; color:#64748b;">${r.cidade || ''} • Desde ${r.ano}</span>
+            </div>
+          `);
+        });
+
+      setTimeout(() => branchesMapObj.invalidateSize(), 200);
     }
 
     function updateStats() {
@@ -574,9 +732,24 @@
       });
     }
 
+    function setRamoStatusFilter(filter) {
+      currentRamoStatusFilter = filter;
+      ['todos', 'ativo', 'inativo'].forEach(f => {
+        const btn = document.getElementById(`filter-status-${f}`);
+        btn.className = f === filter
+          ? "px-3 py-1 rounded-md text-xs font-semibold bg-[#00629B] text-white cursor-pointer transition"
+          : "px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer transition";
+      });
+      renderRamosMural();
+    }
+
     function renderRamosMural() {
       const grid = document.getElementById('ramosCardsGrid');
-      const list = ramosHistory.filter(r => r.status === 'ativo' || r.status === 'inativo');
+      const list = ramosHistory.filter(r => {
+        if (currentRamoStatusFilter === 'ativo') return r.status === 'ativo';
+        if (currentRamoStatusFilter === 'inativo') return r.status === 'inativo';
+        return r.status === 'ativo' || r.status === 'inativo';
+      });
 
       grid.innerHTML = list.map(r => {
         const lastVal = r.data.length ? r.data[r.data.length - 1] : null;
@@ -664,6 +837,27 @@
       }).join('');
     }
 
+    function renderSacTeam() {
+      const grid = document.getElementById('sacTeamGrid');
+      if (!grid) return;
+
+      grid.innerHTML = sacTeam2027.map(m => {
+        const initials = getInitials(m.nome);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col items-center text-center">
+            <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-[#00629B]/20 bg-blue-50 flex items-center justify-center mb-3 relative shrink-0">
+              <img src="sac/${m.foto}.jpg" alt="${m.nome}" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" class="w-full h-full object-cover">
+              <span class="hidden text-[#00629B] font-extrabold text-xl">${initials}</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base leading-tight">${m.nome}</h3>
+            <span class="text-[11px] font-bold text-[#00629B] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md mt-1.5">${m.ramo}</span>
+            <p class="text-xs font-medium text-slate-600 mt-2 mb-3 leading-snug">${m.cargo}</p>
+            <a href="mailto:${m.email}" class="mt-auto text-xs text-blue-600 hover:underline break-all">${m.email}</a>
+          </div>
+        `;
+      }).join('');
+    }
+
     function openRamoModal(code) {
       const r = ramosHistory.find(item => item.code === code);
       if (!r) return;
@@ -728,15 +922,15 @@
     function switchSection(section) {
       currentSection = section;
 
-      ['home', 'ramos', 'contatos', 'documentos', 'financiamentos', 'dei', 'eventos'].forEach(s => {
+      ['home', 'ramos', 'contatos', 'documentos', 'financiamentos', 'dei', 'eventos', 'sac'].forEach(s => {
         const secEl = document.getElementById(`section-${s}`);
         const navBtn = document.getElementById(`nav-${s}`);
         if (s === section) {
           secEl.classList.remove('hidden');
-          navBtn.className = "px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition";
+          navBtn.className = "px-4 py-3.5 font-semibold text-sm border-b-2 border-[#00629B] text-[#00629B] cursor-pointer transition";
         } else {
           secEl.classList.add('hidden');
-          navBtn.className = "px-4 sm:px-5 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition";
+          navBtn.className = "px-4 py-3.5 font-semibold text-sm border-b-2 border-transparent text-slate-600 hover:text-[#00629B] cursor-pointer transition";
         }
       });
 
@@ -748,6 +942,9 @@
         copyBtn.classList.add('hidden');
       }
 
+      if (section === 'home' && branchesMapObj) {
+        setTimeout(() => branchesMapObj.invalidateSize(), 150);
+      }
       if (section === 'documentos') renderDocs();
       if (section === 'financiamentos') renderFinanciamentos();
     }
@@ -764,11 +961,15 @@
           btn.className = "px-4 py-2 rounded-lg text-sm font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 cursor-pointer transition";
         }
       });
+      const filterBar = document.getElementById('ramosStatusFilterBar');
+      if (filterBar) {
+        if (tab === 'mural') filterBar.classList.remove('hidden');
+        else filterBar.classList.add('hidden');
+      }
       if (tab === 'grafico') initBranchesChart();
     }
 
     function switchEventosTab(tab) {
-      // Reservado para futuras sub-abas de Eventos
       document.getElementById('eventos-tab-rsr').classList.remove('hidden');
     }
 
@@ -872,7 +1073,7 @@
       if (!cargo) return '-';
       const lower = cargo.trim().toLowerCase();
       if (lower === 'presidente') {
-        return `<span class="inline-flex items-center gap-1 bg-[#00629B] text-white text-xs font-bold px-2.5 py-1 rounded-md shadow-xs">★ ${cargo}</span>`;
+        return `<span class="inline-flex items-center gap-1 bg-[#00629B] text-white text-xs font-bold px-2.5 py-1 rounded-md shadow-xs">${cargo}</span>`;
       }
       if (lower === 'ssac' || lower === 'ssr') {
         return `<span class="inline-block bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold px-2.5 py-0.5 rounded-md">${cargo}</span>`;
@@ -911,7 +1112,6 @@
             <div>
               <div class="flex items-start justify-between gap-2 mb-3">
                 <span class="inline-block bg-blue-50 text-[#00629B] border border-blue-200 text-xs font-bold px-2.5 py-1 rounded-md">${d.Categoria || 'Geral'}</span>
-                <span class="text-slate-400 text-lg" title="Documento PDF">📄</span>
               </div>
               <h3 class="font-bold text-slate-800 text-base mb-2">${d.Titulo || d['Título'] || 'Documento sem título'}</h3>
               <p class="text-slate-600 text-sm mb-4">${d.Descricao || d['Descrição'] || ''}</p>
@@ -948,7 +1148,6 @@
             <div>
               <div class="flex items-start justify-between gap-2 mb-3">
                 <span class="inline-block bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold px-2.5 py-1 rounded-md">${f.Categoria || 'Financiamento'}</span>
-                <span class="text-slate-400 text-lg" title="Edital PDF">💰</span>
               </div>
               <h3 class="font-bold text-slate-800 text-base mb-2">${f.Titulo || f['Título'] || 'Financiamento sem título'}</h3>
               <p class="text-slate-600 text-sm mb-4">${f.Descricao || f['Descrição'] || ''}</p>
